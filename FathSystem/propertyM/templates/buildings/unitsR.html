@@ -1,0 +1,266 @@
+{% extends 'includes/mylayout.html' %}
+{% load static %}
+
+{% block title %}Apps -RegisterBuildings|FathSystem {% endblock %}
+
+{% block extra_css %}
+
+
+<!-- App favicon -->
+<link rel="shortcut icon" href="{% static 'assets/images/favicon.ico' %}">
+
+<!-- Plugins css -->
+<link href="{% static 'assets/libs/mohithg-switchery/switchery.min.css' %}" rel="stylesheet" type="text/css" />
+<link href="{% static 'assets/libs/multiselect/css/multi-select.css' %}" rel="stylesheet" type="text/css" />
+<link href="{% static 'assets/libs/select2/css/select2.min.css' %}" rel="stylesheet" type="text/css" />
+<link href="{% static 'assets/libs/selectize/css/selectize.bootstrap3.css' %}" rel="stylesheet" type="text/css" />
+<link href="{% static 'assets/libs/bootstrap-select/css/bootstrap-select.min.css' %}" rel="stylesheet"
+    type="text/css" />
+<link href="{% static 'assets/libs/bootstrap-touchspin/jquery.bootstrap-touchspin.min.css' %}" rel="stylesheet"
+    type="text/css" />
+
+<!-- App css -->
+<link href="{% static 'assets/css/bootstrap-saas.min.css' %}" rel="stylesheet" type="text/css"
+    id="bs-default-stylesheet" />
+<link href="{% static 'assets/css/app-saas.min.css' %}" rel="stylesheet" type="text/css" id="app-default-stylesheet" />
+
+<link href="{% static 'assets/css/bootstrap-saas-dark.min.css' %}" rel="stylesheet" type="text/css"
+    id="bs-dark-stylesheet" disabled />
+<link href="{% static 'assets/css/app-saas-dark.min.css' %}" rel="stylesheet" type="text/css" id="app-dark-stylesheet"
+    disabled />
+
+<!-- icons -->
+<link href="{% static 'assets/css/icons.min.css' %}" rel="stylesheet" type="text/css" />
+
+{% endblock %}
+
+{% block content %}
+
+
+
+
+
+
+<!-- Start Content-->
+
+<!-- start page title -->
+<div class="row">
+    <div class="col-12">
+        <div class="page-title-box">
+            <div class="page-title-right">
+                <ol class="breadcrumb m-0">
+                    <li class="breadcrumb-item"><a href="javascript: void(0);">Fath</a></li>
+                    <li class="breadcrumb-item"><a href="javascript: void(0);">PropertyManagement</a></li>
+                    <li class="breadcrumb-item active">Buildings</li>
+                </ol>
+            </div>
+            <h4 class="page-title">Register a Unit</h4>
+        </div>
+    </div>
+</div>
+<!-- end page title -->
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+                <h4 class="header-title">Keypoint</h4>
+                <p class="sub-header">
+                    please fill in all the mandatory fields.Accurate information will help manage the property
+                    efficiently.
+                </p>
+                <form method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    {% if form.errors %}
+                    <div class="alert alert-danger">
+                        <ul>
+                            {% for field in form %}
+                            {% for error in field.errors %}
+                            <li>{{ field.label }}: {{ error }}</li>
+                            {% endfor %}
+                            {% endfor %}
+                            {% for error in form.non_field_errors %}
+                            <li>{{ error }}</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                    {% endif %}
+                    <div class="row">
+                        <div class="col-lg-6">
+                            <div class="form-group mb-3">
+                                <label>Building Name</label>
+                                {{ form.building }}
+                            </div>
+                        </div>
+
+                        <div class="col-lg-6">
+                            <div class="form-group mb-3">
+                                <label>Building ID</label> <br />
+                                {{ form.building_id_field }}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-6">
+                            <div class="form-group mb-3">
+                                <label>Unit Number/Name </label>
+                                <br>
+                                {{ form.unit_name }}
+                            </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <div class="form-group mb-3">
+                                <label>Level number</label>
+                                <br>
+                                {{ form.level }}
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-lg-6">
+                            <div class="form-group">
+                                <label>Unit type</label>
+                                {{ form.unit_type }}
+                            </div>
+                        </div>
+
+                        <div class="col-lg-6">
+                            <div class="form-group mb-0">
+                                <label>Block/Wing</label>
+                                {{ form.block }}
+                            </div>
+
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-6">
+                            <div class="form-group mb-3">
+                                <label>Rent Amount</label>
+                                {{ form.rent_amount }}
+                            </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <div class="form-group mb-3">
+                                <label>Commission(%)</label>
+                                <br>
+                                {{ form.commission_field }}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-lg-6">
+                            <div class="form-group mb-0">
+                                <label>Occupancy Status</label>
+                                <br>
+                                {{form.status}}
+
+                                <br>
+                                <br>
+
+                            </div>
+                        </div>
+                        <div class="col-lg-6">
+
+                            <label class="mb-1 mt-3 mt-lg-0"> Add detailed Description here eg. 1 bedroom
+                            </label>
+
+
+                            <div class="switchery-demo">
+                                {{ form.description }}
+
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div><button type="submit">Submit</button></div>
+                </form>
+
+                <br>
+                <br>
+                <br>
+                <br>
+                <br>
+                <br>
+
+            </div> <!-- end card-body -->
+        </div> <!-- end card-->
+    </div> <!-- end col -->
+</div>
+
+
+
+
+
+
+{% endblock %}
+
+{% block extra_js %}
+
+
+
+<!-- Vendor js -->
+<script src="{% static 'assets/js/vendor.min.js' %}"></script>
+
+<script src="{% static 'assets/libs/selectize/js/standalone/selectize.min.js' %}"></script>
+<script src="{% static 'assets/libs/mohithg-switchery/switchery.min.js' %}"></script>
+<script src="{% static 'assets/libs/multiselect/js/jquery.multi-select.js' %}"></script>
+<script src="{% static 'assets/libs/select2/js/select2.min.js' %}"></script>
+<!-- <script src="{% static 'assets/libs/jquery-mockjax/jquery.mockjax.min.js' %}"></script> -->
+<script src="{% static 'assets/libs/devbridge-autocomplete/jquery.autocomplete.min.js' %}"></script>
+<script src="{% static 'assets/libs/bootstrap-select/js/bootstrap-select.min.js' %}"></script>
+<script src="{% static 'assets/libs/bootstrap-touchspin/jquery.bootstrap-touchspin.min.js' %}"></script>
+<script src="{% static 'assets/libs/bootstrap-maxlength/bootstrap-maxlength.min.js' %}"></script>
+
+<!-- Init js-->
+<script src="{% static 'assets/js/pages/form-advanced.init.js' %}"></script>
+
+<!-- App js -->
+<script src="{% static 'assets/js/app.min.js' %}"></script>
+
+
+<script>
+    $(document).ready(function () {
+        // Searchable dropdown
+        $('#building-select').select2({
+            placeholder: 'Search or select a building...',
+            allowClear: true,
+            width: '100%'
+        });
+
+        $('#building-select').on('change', function () {
+            const buildingId = $(this).val();
+
+            // Get blocks
+            $.ajax({
+                url: "{% url 'propertyM:get_blocks' %}",
+                data: { building_id: buildingId },
+                success: function (blocks) {
+                    const blockSelect = $('#block-select');
+                    blockSelect.empty().append('<option value="">Select a block...</option>');
+                    blocks.forEach(b => {
+                        blockSelect.append('<option value="' + b.id + '">' + b.block_name + '</option>');
+                    });
+                }
+            });
+
+            // Get commission and building name
+            $.ajax({
+                url: "{% url 'propertyM:get_building' %}",
+                data: { building_id: buildingId },
+                dataType: 'json',
+                success: function (data) {
+                    $('#commission_field').val(data.commission);
+                    $('#building_id_field').val(data.building_id);
+                },
+                error: function (xhr) {
+                    console.error(xhr.responseText);
+                }
+            });
+        });
+    });
+</script>
+{% endblock %}

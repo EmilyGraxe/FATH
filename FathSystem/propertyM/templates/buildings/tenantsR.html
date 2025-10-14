@@ -1,0 +1,391 @@
+{% extends 'includes/mylayout.html' %}
+{% load static %}
+
+{% block title %}Apps -RegisterBuildings|FathSystem {% endblock %}
+
+{% block extra_css %}
+
+
+<!-- App favicon -->
+<link rel="shortcut icon" href="{% static 'assets/images/favicon.ico' %}">
+
+<!-- Plugins css -->
+<link href="{% static 'assets/libs/mohithg-switchery/switchery.min.css' %}" rel="stylesheet" type="text/css" />
+<link href="{% static 'assets/libs/multiselect/css/multi-select.css' %}" rel="stylesheet" type="text/css" />
+<link href="{% static 'assets/libs/select2/css/select2.min.css' %}" rel="stylesheet" type="text/css" />
+<link href="{% static 'assets/libs/selectize/css/selectize.bootstrap3.css' %}" rel="stylesheet" type="text/css" />
+<link href="{% static 'assets/libs/bootstrap-select/css/bootstrap-select.min.css' %}" rel="stylesheet"
+    type="text/css" />
+<link href="{% static 'assets/libs/bootstrap-touchspin/jquery.bootstrap-touchspin.min.css' %}" rel="stylesheet"
+    type="text/css" />
+
+<!-- App css -->
+<link href="{% static 'assets/css/bootstrap-saas.min.css' %}" rel="stylesheet" type="text/css"
+    id="bs-default-stylesheet" />
+<link href="{% static 'assets/css/app-saas.min.css' %}" rel="stylesheet" type="text/css" id="app-default-stylesheet" />
+
+<link href="{% static 'assets/css/bootstrap-saas-dark.min.css' %}" rel="stylesheet" type="text/css"
+    id="bs-dark-stylesheet" disabled />
+<link href="{% static 'assets/css/app-saas-dark.min.css' %}" rel="stylesheet" type="text/css" id="app-dark-stylesheet"
+    disabled />
+
+<!-- icons -->
+<link href="{% static 'assets/css/icons.min.css' %}" rel="stylesheet" type="text/css" />
+
+{% endblock %}
+
+{% block content %}
+
+
+
+
+
+
+<!-- Start Content-->
+
+<!-- start page title -->
+<div class="row">
+    <div class="col-12">
+        <div class="page-title-box">
+            <div class="page-title-right">
+                <ol class="breadcrumb m-0">
+                    <li class="breadcrumb-item"><a href="javascript: void(0);">Fath</a></li>
+                    <li class="breadcrumb-item"><a href="javascript: void(0);">PropertyManagement</a></li>
+                    <li class="breadcrumb-item active">Tenants</li>
+                </ol>
+            </div>
+            <h4 class="page-title">Register a Tenant</h4>
+        </div>
+    </div>
+</div>
+<!-- end page title -->
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+                <h4 class="header-title">Keypoint</h4>
+                <p class="sub-header">
+                   please fill in all the mandatory fields.Accurate information will help manage the property
+                    efficiently.
+                </p>
+<form method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    {% if form.errors %}
+                    <div class="alert alert-danger">
+                        <ul>
+                            {% for field in form %}
+                            {% for error in field.errors %}
+                            <li>{{ field.label }}: {{ error }}</li>
+                            {% endfor %}
+                            {% endfor %}
+                            {% for error in form.non_field_errors %}
+                            <li>{{ error }}</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                    {% endif %}
+                <div class="row">
+                    <div class="col-lg-6">
+                        <div class="form-group mb-3">
+                            <label>Full Name</label>
+                            {{ form.full_name }}
+                        </div>
+                    </div>
+
+                    <div class="col-lg-6">
+                        <div class="form-group mb-3">
+                            <label>Gender</label> <br />
+        
+                            {{ form.gender }}
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-lg-6">
+                        <div class="form-group mb-3">
+                            <label>Nationality</label>
+                            <br>
+                           {{ form.nationality }}
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="form-group mb-3">
+                            <label>National ID/Passport Number</label>
+                            <br>
+                            {{ form.national_id }}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-lg-6">
+                        <div class="form-group" >
+                            <label>Upload National ID/Passport</label>
+                            <input type="file" class="form-control" id="customFile" name="nationalID">
+                        </div>
+                    </div>
+
+                    <div class="col-lg-6">
+                        <div class="form-group mb-0">
+                            <label>Marital Status</label>
+                            {{ form.marital_status }}
+                        </div>
+                       
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-lg-6">
+                        <div class="form-group mb-3">
+                            <label>Profile Picture</label>
+                            <input type="file" id="simpleinput" class="form-control" placeholder="Add units" name="profile">
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="form-group mb-3">
+                            <label>Phone Number</label>
+                            <br>
+                            <div class="row">
+                                {{ form.phone_number1 }}
+                                {{ form.phone_number2 }}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-lg-6">
+                        <div class="form-group mb-0">
+                            <label>Email Address</label>
+                            {{ form.email }}
+                            <br>
+                            <label>Number of Occupants</label>
+                            {{ form.no_of_occupants }}
+         
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        
+                       <label class="mb-1 mt-3 mt-lg-0"> Next of Kin,Relationship and Contact
+                        </label>
+
+
+                        <div class="switchery-demo">
+                            {{ form.next_of_kin }}
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-lg-6">
+                        <div class="form-group">
+                            <br>
+                            <label>Number of Children if any</label>
+                            {{ form.no_of_children }}
+                        </div>
+                    </div>
+
+                    <div class="col-lg-6">
+                        <div class="form-group mb-0">
+                            <br>
+                            <label>Employment Status</label>
+                            {{ form.employment_status }}
+                        </div>
+                       
+                    </div>
+                </div>
+                <h5 class="header-title"style='color: #007BFF'>Rental Details</h5>
+
+                 <div class="row">
+                    
+                    <div class="col-lg-6">
+                        <div class="form-group mb-3">
+                            <br>
+                            <label>Building Name</label>
+                            <!-- //search -->
+                             {{form.building}}
+                        </div>
+                    </div>
+
+                    <div class="col-lg-6">
+                        <div class="form-group mb-3">
+                            <br>
+                            <label>Unit Number/Name</label> <br />
+                            {{form.unit}}
+        <!-- dropdown of building units and serach -->
+                        </div>
+                    </div>
+                </div>
+                 <div class="row">
+                    <div class="col-lg-6">
+                        <div class="form-group mb-3">
+                          <label>Lease start date</label> 
+                           <label style="margin-left: 150px;">Lease end date</label>
+                          <div class="row">
+                            
+                            <br>
+                            <!-- //search -->
+                            {{form.lease_start_date}}
+                             
+                            {{form.lease_end_date}}   
+                           </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-6">
+                        <div class="form-group mb-3">
+                            <label>lease duration</label> <label style="margin-left: 150px;">Signed Lease Agreement</label>
+                            <div class="row">
+                                {{form.lease_duration}}
+                            <!-- //search -->
+                              <input type="file" id="simpleinput" class="form-control" style="width: 220px;margin-left: 20px" name="lease_agreement">
+                            </div>
+                        </div>
+                    </div>
+                 </div>
+                  <div class="row">
+                    <div class="col-lg-6">
+                        <div class="form-group mb-3">
+                            <label>Rent Amount(Monthly)</label>
+                            <!-- //search -->
+                            {{form.rent_amount_field}}
+                        </div>
+                    </div>
+
+                    <div class="col-lg-6">
+                        <div class="form-group mb-3">
+                            <label>Security Deposit</label> <br/>
+        <!-- dropdown of building units and serach -->
+                              {{form.security_deposit}}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-lg-6">
+                        <div class="form-group mb-3">
+                            <label>Block/Wing</label>
+                            {{form.block_field}}
+                            
+                        </div>
+                    </div>
+
+                    <div class="col-lg-6">
+                        <div class="form-group mb-3">
+                            <label>Status</label>
+                            <br>
+                            {{form.status}}
+                        </div>
+                    </div>
+                </div>
+          <div><button type="submit">Submit</button></div>
+</form>
+
+
+                <br>
+                <br>
+                <br>
+                <br>
+                <br>
+                <br>
+
+            </div> <!-- end card-body -->
+        </div> <!-- end card-->
+    </div> <!-- end col -->
+</div>
+
+
+
+
+
+
+
+{% endblock %}
+
+{% block extra_js %}
+
+<!-- Vendor js -->
+<script src="{% static 'assets/js/vendor.min.js' %}"></script>
+
+<script src="{% static 'assets/libs/selectize/js/standalone/selectize.min.js' %}"></script>
+<script src="{% static 'assets/libs/mohithg-switchery/switchery.min.js' %}"></script>
+<script src="{% static 'assets/libs/multiselect/js/jquery.multi-select.js' %}"></script>
+<script src="{% static 'assets/libs/select2/js/select2.min.js' %}"></script>
+<script src="{% static 'assets/libs/devbridge-autocomplete/jquery.autocomplete.min.js' %}"></script>
+<script src="{% static 'assets/libs/bootstrap-select/js/bootstrap-select.min.js' %}"></script>
+<script src="{% static 'assets/libs/bootstrap-touchspin/jquery.bootstrap-touchspin.min.js' %}"></script>
+<script src="{% static 'assets/libs/bootstrap-maxlength/bootstrap-maxlength.min.js' %}"></script>
+
+<!-- Init js-->
+<script src="{% static 'assets/js/pages/form-advanced.init.js' %}"></script>
+
+<!-- App js -->
+<script src="{% static 'assets/js/app.min.js' %}"></script>
+
+<script>
+    $(document).ready(function () {
+        // Searchable dropdown
+        $('#building-select').select2({
+            placeholder: 'Search or select a building...',
+            allowClear: true,
+            width: '100%'
+        });
+
+        $('#building-select').on('change', function () {
+            const buildingId = $(this).val();
+
+            // Get blocks
+            $.ajax({
+                url: "{% url 'propertyM:get_blocks' %}",
+                data: { building_id: buildingId },
+                success: function (blocks) {
+                    const blockSelect = $('#block-select');
+                    blockSelect.empty().append('<option value="">Select a block...</option>');
+                    blocks.forEach(b => {
+                        blockSelect.append('<option value="' + b.id + '">' + b.block_name + '</option>');
+                    });
+                }
+            });
+            //Get units
+            $.ajax({
+                url: "{% url 'propertyM:get_units_by_building' %}",
+                data: { building_id: buildingId },
+                success: function (units) {
+                    const unitSelect = $('#unit-select').select2({
+                        placeholder: 'Search or select a unit...',
+                        allowClear: true,
+                        width: '100%'
+                    });
+                    unitSelect.on('change', function () {
+                        const unitId = $(this).val();
+                    })
+                    unitSelect.empty().append('<option value="">Select a unit...</option>');
+                    units.forEach(u => {
+                        unitSelect.append('<option value="' + u.id + '">' + u.unit_name + '</option>');
+
+                    });
+                }
+                
+            });
+        });  
+        
+        $('#unit-select').on('change', function () {
+            const unitId = $(this).val();
+
+            // Get rent amount
+            $.ajax({
+                url: "{% url 'propertyM:get_unit' %}",
+                data: { unit_id: unitId },
+                dataType: 'json',
+                success: function (data) {
+                    $('#rent_amount_field').val(data.rent_amount);
+                    $('#block_field').val(data.block);
+                },
+                error: function (xhr) {
+                    console.error(xhr.responseText);
+                }
+            });
+        });
+        
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,366 @@
+{% extends 'includes/mylayout.html' %}
+{% load static %}
+
+{% block title %}Apps -RegisterBuildings|FathSystem {% endblock %}
+
+{% block extra_css %}
+
+<!-- App favicon -->
+<link rel="shortcut icon" href="../assets/images/favicon.ico">
+
+<!-- App css -->
+<link href="../assets/css/bootstrap-saas.min.css" rel="stylesheet" type="text/css" id="bs-default-stylesheet" />
+<link href="../assets/css/app-saas.min.css" rel="stylesheet" type="text/css" id="app-default-stylesheet" />
+
+<link href="../assets/css/bootstrap-saas-dark.min.css" rel="stylesheet" type="text/css" id="bs-dark-stylesheet"
+    disabled />
+<link href="../assets/css/app-saas-dark.min.css" rel="stylesheet" type="text/css" id="app-dark-stylesheet" disabled />
+
+<!-- icons -->
+<link href="../assets/css/icons.min.css" rel="stylesheet" type="text/css" />
+
+
+{% endblock %}
+
+{% block content %}
+
+
+
+<!-- start page title -->
+<div class="row">
+    <div class="col-12">
+        <div class="page-title-box">
+            <div class="page-title-right">
+                <ol class="breadcrumb m-0">
+                    <li class="breadcrumb-item"><a href="javascript: void(0);">Fath</a></li>
+                    <li class="breadcrumb-item"><a href="javascript: void(0);">OwnerManagement</a></li>
+                    <li class="breadcrumb-item active">Resigration</li>
+                </ol>
+            </div>
+            <h4 class="page-title">Register an Owner</h4>
+        </div>
+    </div>
+</div>
+<!-- end page title -->
+
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+                <h4 class="header-title">Keypoint</h4>
+                <p class="sub-header"> please fill in all the mandatory fields.Accurate information will help manage the
+                    property
+                    efficiently.</p>
+
+                <form class="needs-validation" novalidate>
+                    <div class="row">
+                        <div class="col-lg-6">
+                            <div class="form-group mb-3">
+                                <label for="validationCustom01">First name</label>
+                                <input type="text" class="form-control" id="validationCustom01" placeholder="First name"
+                                    value="" required>
+                                <div class="valid-feedback">
+                                    Looks good!
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <div class="form-group mb-3">
+                                <label for="validationCustom02">Last name</label>
+                                <input type="text" class="form-control" id="validationCustom02" placeholder="Last name"
+                                    value="" required>
+                                <div class="valid-feedback">
+                                    Looks good!
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-6">
+                            <div class="form-group mb-3">
+                                <label for="validationCustomUsername">Email</label>
+                                <div class="input-group">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text" id="inputGroupPrepend">@</span>
+                                    </div>
+                                    <input type="email" class="form-control" id="validationCustomUsername"
+                                        placeholder="Enter email" aria-describedby="inputGroupPrepend" required>
+                                    <div class="invalid-feedback">
+                                        Please enter a valid email.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <div class="form-group">
+                                <label>Gender *:</label>
+
+                                <div class="radio mb-1">
+                                    <input type="radio" name="gender" id="genderM" value="Male" required="">
+                                    <label for="genderM">
+                                        Male
+                                    </label>
+                                </div>
+                                <div class="radio">
+                                    <input type="radio" name="gender" id="genderF" value="Female">
+                                    <label for="genderF">
+                                        Female
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                        <div class="row">
+                            <div class="col-lg-6">
+                                <div class="form-group mb-3">
+                                    <label for="validationCustom03">National ID/Passport ID</label>
+                                    <input type="text" class="form-control" id="validationCustom03"
+                                        placeholder="National ID/Passport Number" required>
+                                    <div class="invalid-feedback">
+                                        Please provide a valid National ID.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-6">
+                                <div class="form-group mb-3">
+                                    <label for="validationCustom04">Phone Number</label>
+                                    <input type="number" class="form-control" id="validationCustom04"
+                                        placeholder="Primary Phone Number" required>
+                                    <input type="number" class="form-control" id="validationCustom04"
+                                        placeholder="Secondary Phone Number" required>
+                                    <div class="invalid-feedback">
+                                        Please provide a valid phone number.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-lg-6">
+                                <div class="form-group mb-3">
+                                    <label for="validationCustom05">TIN(Tax Identification Number)</label>
+                                    <input type="Number" class="form-control" id="validationCustom05" placeholder="TIN"
+                                        required>
+                                    <div class="invalid-feedback">
+                                        Please provide a valid TIN.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-6">
+                                <div class="form-group position-relative mb-3">
+                                    <label for="validationTooltip01">Building Name</label>
+                                    <input type="text" class="form-control" id="validationTooltip01"
+                                        placeholder="First name" value="Mark" required>
+                                    <div class="valid-tooltip">
+                                        Looks good!
+                                    </div>
+                                    <div class="invalid-tooltip">
+                                        Please enter a valid building name.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-lg-6">
+                                <div class="form-group position-relative mb-3">
+                                    <label for="validationTooltip03">Location</label>
+                                    <input type="text" class="form-control" id="validationTooltip03" placeholder="City"
+                                        required>
+                                    <div class="invalid-tooltip">
+                                        Please provide a valid Location.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-6">
+                                <div class="form-group position-relative mb-3">
+                                    <label for="validationTooltip01">Land Title/plot number</label>
+                                    <input type="text" class="form-control" id="validationTooltip01"
+                                        placeholder="Enter title/ plot number" value="Mark" required>
+                                    <div class="valid-tooltip">
+                                        Looks good!
+                                    </div>
+                                    <div class="invalid-tooltip">
+                                        Please enter first name.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-lg-6">
+                                <div class="form-group">
+                                    <label>Prefered Payment Methods</label>
+
+                                    <div class="checkbox checkbox-pink mb-1">
+                                        <input type="checkbox" name="hobbies[]" id="hobby1" value=""
+                                            data-parsley-mincheck="1">
+                                        <label for="hobby1"> Bank </label>
+                                    </div>
+                                    <div class="checkbox checkbox-pink mb-1">
+                                        <input type="checkbox" name="hobbies[]" id="hobby2" value="">
+                                        <label for="hobby2"> Cash </label>
+                                    </div>
+                                    <div class="checkbox checkbox-pink">
+                                        <input type="checkbox" name="hobbies[]" id="hobby3" value="" onclick="document.getElementById('Mobile-Money').style.display = 'block';">
+                                        <label for="hobby3"> Mobile Money </label>
+                                    </div>
+
+                                    <div id="bank" style="display: none;">
+                                        <div class="form-group mb-3">
+                                            <label for="validationCustom03">Bank Name</label>
+                                            <input type="text" class="form-control" id="validationCustom03"
+                                                placeholder="Bank Name" required>
+                                            <div class="invalid-feedback">
+                                                Please provide a valid Bank Name.
+                                            </div>
+                                        </div>
+                                        <div class="form-group mb-3">
+                                            <label for="validationCustom04">Account Number</label>
+                                            <input type="number" class="form-control" id="validationCustom04"
+                                                placeholder="Account Number" required>
+                                            <div class="invalid-feedback">
+                                                Please provide a valid Account Number.
+                                            </div>
+                                        </div>
+                                        <div class="form-group mb-3">
+                                            <label for="validationCustom04">Account Name</label>
+                                            <input type="text" class="form-control" id="validationCustom04"
+                                                placeholder="Account Number" required>
+                                            <div class="invalid-feedback">
+                                                Please provide a valid Account Name.
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div id="Mobile-Money" style="display: none;">
+                                        <div class="form-group mb-3">
+                                            <label for="validationCustom03">Mobile Money Name</label>
+                                            <input type="text" class="form-control" id="validationCustom03"
+                                                placeholder="Mobile Money Name" required>
+                                            <div class="invalid-feedback">
+                                                Please provide a valid Mobile Money Name.
+                                            </div>
+                                        </div>
+                                        <div class="form-group mb-3">
+                                            <label for="validationCustom04">Mobile Money Number</label>
+                                            <input type="number" class="form-control" id="validationCustom04"
+                                                placeholder="Mobile Money Number" required>
+                                            <div class="invalid-feedback">
+                                                Please provide a valid Mobile Money Number.
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-6">
+                                <div class="form-group" id="PaymentFrequency">
+                                    <label for="heard">Payment Frequency</label>
+                                    <select id="heard" class="form-control" required="">
+                                        <option value="">Choose..</option>
+                                        <option value="press">Monthly</option>
+                                        <option value="net">Quarterly</option>
+                                        <option value="mouth">Yearly</option>
+                                        <option value="other">Other..</option>
+                                    </select>
+                                    <div id="ifOther" style="display: none;">
+                                        <input type="text" class="form-control" id="validationCustom04"
+                                            placeholder="Specify Prefered Payment Frequency" required>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="legalCompliance">
+                         <div class="row">
+                            <div class="col-lg-6">
+                              <div class="form-group mb-3">
+                                <label for="validationCustom03">Ownership Documents(title Deed, Lease, etc)</label>
+                                <input type="file" class="form-control" placeholder="Upload Ownership Documents" name="documents[]" multiple>
+
+                              </div>
+                            </div>
+                            <div class="col-lg-6">
+                              <div class="form-group mb-3">
+                                <label for="validationCustom03">Tax Compliance Certificate</label>
+                                <input type="file" class="form-control" placeholder="Upload Tax Compliance Certificate"
+                                    >
+
+                              </div>
+
+                            </div>
+                         </div>
+                         <div class="row">  
+                            <div class="col-lg-6">                         
+                             <div class="form-group mb-3">
+                                <label for="validationCustom03">Insurance Policy if any</label>
+                                <input type="file" class="form-control" placeholder="Upload Insurance Documents"
+                                    multiple>
+
+                              </div>
+
+                            </div>
+
+
+                         <div class="col-lg-6">
+                            <button class="btn btn-primary" type="submit">Submit form</button>
+                          </div>
+                         </div>
+                        </div>
+                </form>
+
+            </div> <!-- end card-body-->
+        </div> <!-- end card-->
+    </div> <!-- end col-->
+
+
+</div>
+<!-- end row -->
+
+
+
+
+
+{% endblock %}
+
+{% block extra_js %}
+
+<script>
+    const hobby1 = document.getElementById('hobby1');
+    const hobby3 = document.getElementById('hobby3');
+    const bank = document.getElementById('bank');
+    const MobileMoney = document.getElementById('Mobile-Money');
+    const ifOther = document.getElementById('ifOther');
+    const OtherFrequency = document.getElementById('heard');
+     hobby1.addEventListener('change', () => {
+         if (hobby1.checked) {
+             bank.style.display = 'block';
+         } else {
+             bank.style.display = 'none';
+         }
+     })
+     hobby3.addEventListener('change', () => {
+         if (hobby3.checked) {
+             MobileMoney.style.display = 'block';
+         } else {
+             MobileMoney.style.display = 'none';
+         }
+     })
+     OtherFrequency.addEventListener('change', () => {
+         if (OtherFrequency.value=== 'other') {
+             ifOther.style.display = 'block';
+         } else {
+             ifOther.style.display = 'none';
+         }
+     })
+</script>
+<!-- Vendor js -->
+<script src="../assets/js/vendor.min.js"></script>
+
+<!-- Plugin js-->
+<script src="../assets/libs/parsleyjs/parsley.min.js"></script>
+
+<!-- Validation init js-->
+<script src="../assets/js/pages/form-validation.init.js"></script>
+
+<!-- App js -->
+<script src="../assets/js/app.min.js"></script>
+
+{% endblock %}

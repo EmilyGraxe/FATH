@@ -1,0 +1,330 @@
+{% extends 'includes/mylayout.html' %}
+{% load static %}
+
+{% block title %}Apps -RegisterBuildings|FathSystem {% endblock %}
+
+{% block extra_css %}
+
+
+<!-- App favicon -->
+<link rel="shortcut icon" href="{% static 'assets/images/favicon.ico' %}">
+
+<!-- Plugins css -->
+<link href="{% static 'assets/libs/mohithg-switchery/switchery.min.css' %}" rel="stylesheet" type="text/css" />
+<link href="{% static 'assets/libs/multiselect/css/multi-select.css' %}" rel="stylesheet" type="text/css" />
+<link href="{% static 'assets/libs/select2/css/select2.min.css' %}" rel="stylesheet" type="text/css" />
+<link href="{% static 'assets/libs/selectize/css/selectize.bootstrap3.css' %}" rel="stylesheet" type="text/css" />
+<link href="{% static 'assets/libs/bootstrap-select/css/bootstrap-select.min.css' %}" rel="stylesheet"
+    type="text/css" />
+<link href="{% static 'assets/libs/bootstrap-touchspin/jquery.bootstrap-touchspin.min.css' %}" rel="stylesheet"
+    type="text/css" />
+
+<!-- App css -->
+<link href="{% static 'assets/css/bootstrap-saas.min.css' %}" rel="stylesheet" type="text/css"
+    id="bs-default-stylesheet" />
+<link href="{% static 'assets/css/app-saas.min.css' %}" rel="stylesheet" type="text/css" id="app-default-stylesheet" />
+
+<link href="{% static 'assets/css/bootstrap-saas-dark.min.css' %}" rel="stylesheet" type="text/css"
+    id="bs-dark-stylesheet" disabled />
+<link href="{% static 'assets/css/app-saas-dark.min.css' %}" rel="stylesheet" type="text/css" id="app-dark-stylesheet"
+    disabled />
+
+<!-- icons -->
+<link href="{% static 'assets/css/icons.min.css' %}" rel="stylesheet" type="text/css" />
+
+{% endblock %}
+
+{% block content %}
+
+
+
+
+
+
+<!-- Start Content-->
+
+<!-- start page title -->
+<div class="row">
+    <div class="col-12">
+        <div class="page-title-box">
+            <div class="page-title-right">
+                <ol class="breadcrumb m-0">
+                    <li class="breadcrumb-item"><a href="javascript: void(0);">Fath</a></li>
+                    <li class="breadcrumb-item"><a href="javascript: void(0);">PropertyManagement</a></li>
+                    <li class="breadcrumb-item active">Buildings</li>
+                </ol>
+            </div>
+            <h4 class="page-title">Register a Building</h4>
+        </div>
+    </div>
+</div>
+<!-- end page title -->
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {% if form.errors %}
+    <div class="alert alert-danger">
+        <ul>
+            {% for field in form %}
+            {% for error in field.errors %}
+            <li>{{ field.label }}: {{ error }}</li>
+            {% endfor %}
+            {% endfor %}
+            {% for error in form.non_field_errors %}
+            <li>{{ error }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body">
+                    <h4 class="header-title">Keypoint</h4>
+                    <p class="sub-header">
+                        please fill in all the mandatory fields.Accurate information will help manage the property
+                        efficiently.
+                    </p>
+
+                    <div class="row">
+                        <div class="col-lg-6">
+                            <div class="form-group mb-3">
+                                {{ form.use_type.label_tag }}
+                                {{ form.use_type }}
+                            </div>
+                        </div>
+
+                        <div class="col-lg-6">
+                            <div class="form-group mb-3">
+                                {{ form.description.label_tag }}<br />
+                                {{ form.description }}
+
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-6">
+                            <div class="form-group mb-3">
+                                {{ form.building_name.label_tag }}
+
+                                <br>
+                                {{ form.building_name }}
+                                <!-- <select id="selectize-programmatic" placeholder="Select animal..."></select> -->
+                            </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <div class="form-group mb-3" id="blocks-container">
+                                <label>Blocks/Wings</label>
+                                <br>
+                                <div class="block-item" style="display: flex;gap: 10px;margin-bottom: 5px;">
+                                    <input type="text" name="blocks[]" class="form-control"placeholder="Block/Wing name"  >
+                                </div>
+                                <button type="button" id="add-block-btn" class="btn btn-primary" style="margin-top: 10px;">+ Add New Block</button>
+                                <!-- <input type="text" id="selectize-optgroup-column" placeholder="Select cars..."> -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-lg-6">
+                            <div class="form-group mb-3">
+                                {{ form.location.label_tag }}
+
+                                <br>
+                                {{ form.location }}
+
+
+                            </div>
+                        </div>
+
+                        <div class="col-lg-6">
+                            <div class="form-group">
+                                {{ form.village.label_tag }}
+                                <br>
+                                {{ form.village }}
+
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-6">
+                            <div class="form-group mb-3">
+                                {{ form.floors.label_tag }}
+                                {{ form.floors }}
+                            </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <div class="form-group mb-3">
+                                {{ form.units.label_tag }}
+
+                                <br>
+                                {{ form.units }}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-lg-6">
+                            <div class="form-group mb-0">
+                                {{ form.amenities.label_tag }}
+                                {{ form.amenities }}
+                            </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <div class="form-group mb-0">
+                                {{ form.owner.label_tag }}
+                                {{ form.owner }}
+                            </div>
+
+                        </div>
+                    </div>
+
+
+
+                    <br>
+                    <br>
+                    <div class="row">
+                        <div class="col-lg-6">
+                            <div class="form-group mb-0">
+                                {{ form.commission.label_tag }}
+                                <br>
+                                {{ form.commission }}
+                            </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <div class="form-group mb-0">
+                                {{ form.maintenance_fee.label_tag }}
+
+                                <br>
+                                {{ form.maintenance_fee }}
+                            </div>
+                        </div>
+                    </div>
+                    <br>
+                    <br>
+                    <div class="row">
+                        <div class="col-lg-6">
+                            {{ form.status.label_tag }}
+
+                            <p class="text-muted font-13">
+                                You can change the status of the building by leaving the checkbox unchecked, or checking
+                                it to remove the status.
+                                Green = Active, Red = Inactive, Blue = Under Construction, orange = Vacant
+                            </p>
+
+                            <div class="switchery-demo" name="status">
+
+                                {{ form.status }}
+                            </div>
+
+                        </div>
+
+                        <div class="col-lg-6">
+                            {{ form.notes.label_tag }}
+
+                            <p class="text-muted font-13">
+                                You can add notes if any for the building
+                            </p>
+
+                            <div class="switchery-demo">
+                                {{ form.notes }}
+                            </div>
+                        </div>
+                    </div>
+                    <br>
+                    <br>
+                    <div class="row">
+                        <div class="col-lg-6">
+                            <div class="form-group mb-3">
+                                <label for="example-fileinput">Building Images</label>
+                                <p class="text-muted font-13">
+                                    You can add any important documents for the building e.g. contract,licenses
+                                    ownership etc
+                                </p>
+                                <input type="file" name="images" id="example-fileinput" class="form-control-file"
+                                    multiple>
+                            </div>
+
+                        </div>
+                        <div class="col-lg-6">
+                            <div class="form-group mb-3">
+                                <label for="example-fileinput">Documents</label>
+                                <p class="text-muted font-13">
+                                    You can add any important documents for the building e.g. contract,licenses
+                                    ownership etc
+                                </p>
+
+                                <input type="file" name="documents" id="example-fileinput" class="form-control-file"
+                                    multiple>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div> <!-- end card-body -->
+            </div> <!-- end card-->
+        </div> <!-- end col -->
+    </div>
+    <div>
+        <button>Submit</button>
+    </div>
+</form>
+
+
+
+
+
+
+
+{% endblock %}
+
+{% block extra_js %}
+
+<script>
+const addBlockBtn = document.getElementById('add-block-btn');
+const blocksContainer = document.getElementById('blocks-container');
+
+addBlockBtn.addEventListener('click', function() {
+    // Create a new block input
+    const newBlockDiv = document.createElement('div');
+    newBlockDiv.classList.add('block-item');
+    newBlockDiv.style.display = 'flex';
+    newBlockDiv.style.gap = '10px';
+    newBlockDiv.style.marginBottom = '5px';
+
+    const input = document.createElement('input');
+    input.type = 'text';
+    input.name = 'blocks[]'; // important: array-like name
+    input.classList.add('form-control');
+    input.placeholder = 'Block name';
+
+    // Optional: add a remove button for each block
+    const removeBtn = document.createElement('button');
+    removeBtn.type = 'button';
+    removeBtn.textContent = 'Remove';
+    removeBtn.classList.add('btn', 'btn-danger');
+    removeBtn.addEventListener('click', () => {
+        blocksContainer.removeChild(newBlockDiv);
+    });
+
+    newBlockDiv.appendChild(input);
+    newBlockDiv.appendChild(removeBtn);
+
+    blocksContainer.insertBefore(newBlockDiv, addBlockBtn);
+});
+</script>
+
+<script src="{% static 'assets/libs/selectize/js/standalone/selectize.min.js' %}"></script>
+<script src="{% static 'assets/libs/mohithg-switchery/switchery.min.js' %}"></script>
+<script src="{% static 'assets/libs/multiselect/js/jquery.multi-select.js' %}"></script>
+<script src="{% static 'assets/libs/select2/js/select2.min.js' %}"></script>
+<script src="{% static 'assets/libs/jquery-mockjax/jquery.mockjax.min.js' %}"></script>
+<script src="{% static 'assets/libs/devbridge-autocomplete/jquery.autocomplete.min.js' %}"></script>
+<script src="{% static 'assets/libs/bootstrap-select/js/bootstrap-select.min.js' %}"></script>
+<script src="{% static 'assets/libs/bootstrap-touchspin/jquery.bootstrap-touchspin.min.js' %}"></script>
+<script src="{% static 'assets/libs/bootstrap-maxlength/bootstrap-maxlength.min.js' %}"></script>
+
+<!-- Init js-->
+<script src="{% static 'assets/js/pages/form-advanced.init.js' %}"></script>
+
+
+{% endblock %}

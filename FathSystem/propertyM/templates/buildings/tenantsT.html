@@ -1,0 +1,177 @@
+
+{% extends 'includes/mylayout.html' %}
+{% load static %}
+
+{% block title %}Apps -RegisterBuildings|FathSystem {% endblock %}
+
+{% block extra_css %}
+<!-- App favicon -->
+        <link rel="shortcut icon" href="{% static 'assets/images/favicon.ico' %}">
+
+        <!-- third party css -->
+        <link href="{% static 'assets/libs/datatables.net-bs4/css/dataTables.bootstrap4.min.css' %}" rel="stylesheet" type="text/css" />
+        <link href="{% static 'assets/libs/datatables.net-responsive-bs4/css/responsive.bootstrap4.min.css' %}" rel="stylesheet" type="text/css" />
+        <!-- third party css end -->
+        
+	    <!-- App css -->
+	    <link href="{% static 'assets/css/bootstrap-saas.min.css' %}" rel="stylesheet" type="text/css" id="bs-default-stylesheet" />
+	    <link href="{% static 'assets/css/app-saas.min.css' %}" rel="stylesheet" type="text/css" id="app-default-stylesheet" />
+
+	    <link href="{% static 'assets/css/bootstrap-saas-dark.min.css' %}" rel="stylesheet" type="text/css" id="bs-dark-stylesheet" disabled />
+	    <link href="{% static 'assets/css/app-saas-dark.min.css' %}" rel="stylesheet" type="text/css" id="app-dark-stylesheet"  disabled />
+
+	    <!-- icons -->
+	    <link href="{% static 'assets/css/icons.min.css' %}" rel="stylesheet" type="text/css" />
+{% endblock %}
+
+
+
+
+
+{% block content %}
+
+
+  <!-- start page title -->
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="page-title-box">
+                                    <div class="page-title-right">
+                                        <ol class="breadcrumb m-0">
+                                            <li class="breadcrumb-item"><a href="javascript: void(0);">Fath</a></li>
+                                            <li class="breadcrumb-item"><a href="javascript: void(0);">PropertyManagement</a></li>
+                                            <li class="breadcrumb-item active">Tenants</li>
+                                        </ol>
+                                    </div>
+                                    <h4 class="page-title">Tenants</h4>
+                                </div>
+                            </div>
+                        </div>     
+                        <!-- end page title --> 
+
+
+<div class="row">
+                            <div class="col-12">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <div class="row mb-2">
+                                            <div class="col-sm-4">
+                                                <a href="javascript:void(0);" class="btn btn-danger mb-2"><i class="mdi mdi-plus-circle mr-2"></i> Add Tenants</a>
+                                            </div>
+                                            <div class="col-sm-8">
+                                                <div class="text-sm-right">
+                                                    <button type="button" class="btn btn-success mb-2 mr-1"><i class="mdi mdi-cog"></i></button>
+                                                    <button type="button" class="btn btn-light mb-2 mr-1">Import</button>
+                                                    <button type="button" class="btn btn-light mb-2">Export</button>
+                                                </div>
+                                            </div><!-- end col-->
+                                        </div>
+                
+                                        <div class="table-responsive">
+                                            <table class="table table-centered table-striped dt-responsive nowrap w-100" id="products-datatable">
+                                                <thead>
+                                                    <tr>
+                                                        <th style="width: 20px;">
+                                                            <div class="custom-control custom-checkbox">
+                                                                <input type="checkbox" class="custom-control-input" id="customCheck1">
+                                                                <label class="custom-control-label" for="customCheck1">&nbsp;</label>
+                                                            </div>
+                                                        </th>
+                                                        <th>Tenant</th>
+                                                        <th>Building</th>
+                                                        <th>Block</th>
+                                                        <th>Unit</th>
+                                                        <th>Primary Phone</th>
+                                                        <th>Email</th>
+                                                        <th>Lease_start_date</th>
+                                                        <th>Lease_end_date</th>
+                                                        <th>Lease duration</th>
+                                                        <th>Rent_amount</th>
+                                                        <th>Security_Deposit</th>
+                                                        <th>Registered Date</th>
+                                                        <th>Status</th>
+
+                                                        <th style="width: 75px;">Action</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                  
+                                                    {% for t in tenants %}
+                                                    <tr>
+                                                        <td>
+                                                            <div class="custom-control custom-checkbox">
+                                                                <input type="checkbox" class="custom-control-input" id="customCheck3">
+                                                                <label class="custom-control-label" for="customCheck3">&nbsp;</label>
+                                                            </div>
+                                                        </td>
+                                                        <td class="table-user">
+                                                            <img src="../assets/images/users/user-3.jpg" alt="table-user" class="mr-2 rounded-circle">
+                                                            <a href="javascript:void(0);" class="text-body font-weight-semibold">{{t.full_name}}</a>
+                                                        </td>
+                                                        <td>
+                                                            {{t.building.building_name}}
+                                                        </td>
+                                                        <td>
+                                                            {{t.block.block_name}}
+                                                        </td>
+                                                        <td>
+                                                            {{t.unit.unit_name}}
+                                                        </td>
+                                                        <td>{{t.phone_number1}}</td>
+                                                        <td>{{t.email}}</td>
+                                                        <td>{{t.lease_start_date}}</td>
+                                                        <td>{{t.lease_end_date}}</td>
+                                                        <td>{{t.lease_duration}}</td>
+                                                        <td>{{t.rent_amount}}</td>
+                                                        <td>{{t.security_deposit}}</td>
+                                                        <td>{{t.date_registered}} <small class="text-muted">08:18 AM</small></td>
+                                                        <td>
+                                                            <span class="badge badge-soft-success">{{t.status}}</span>
+                                                        </td>
+                    
+                                                        <td>
+                                                            <a href="javascript:void(0);" class="action-icon"> <i class="mdi mdi-square-edit-outline"></i></a>
+                                                            <a href="javascript:void(0);" class="action-icon"> <i class="mdi mdi-delete"></i></a>
+                                                            <a href="javascript:void(0);" class="action-icon"> <i class="mdi mdi-eye"></i></a>
+                                                        </td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div> <!-- end card-body-->
+                                </div> <!-- end card-->
+                            </div> <!-- end col -->
+                        </div>
+                        <!-- end row -->
+
+
+
+{% endblock %}
+
+{% block extra_js %}
+        <!-- Vendor js -->
+        <script src="{% static 'assets/js/vendor.min.js' %}"></script>
+
+        <!-- third party js -->
+        <script src="{% static 'assets/libs/datatables.net/js/jquery.dataTables.min.js' %}"></script>
+        <script src="{% static 'assets/libs/datatables.net-bs4/js/dataTables.bootstrap4.min.js' %}"></script>
+        <script src="{% static 'assets/libs/datatables.net-responsive/js/dataTables.responsive.min.js' %}"></script>
+        <script src="{% static 'assets/libs/datatables.net-responsive-bs4/js/responsive.bootstrap4.min.js' %}"></script>
+        <script src="{% static 'assets/libs/jquery-datatables-checkboxes/js/dataTables.checkboxes.min.js' %}"></script>
+        <!-- third party js ends -->
+
+        <!-- Datatables init -->
+        <script src="{% static 'assets/js/pages/customers.init.js' %}"></script>
+
+        <!-- App js -->
+        <script src="{% static 'assets/js/app.min.js' %}"></script>
+
+
+
+
+{% endblock %}
+
+
+
+
+
+ 

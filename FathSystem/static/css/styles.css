@@ -1,0 +1,142 @@
+
+ 
+  html, body {
+   
+    padding: 0;
+     margin: 0;
+
+
+  }  
+ 
+   .produce-name {
+    position: absolute;
+    bottom: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    
+    color: rgb(247, 244, 244);
+    text-emphasis-color: rgb(250, 250, 250);
+    background-color: rgb(65, 63, 63);
+    padding: 10px 20px;
+    font-weight: bold;
+    border-radius: 10px;
+    font-size: 18px;
+    font-size: 40px;
+    text-align: center; 
+  }
+  .right-box, .left-box {
+    flex: 1;
+}
+.left-box {
+    color: rgb(247, 244, 244);
+    text-emphasis-color: rgb(250, 250, 250);
+   
+    background-color: rgb(65, 63, 63);
+}
+
+.slideshow {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    /* background-color: #fff; */
+}
+
+.slide {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: none;
+    transition: opacity 0.5s ease-in-out;
+}
+
+  .container {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    height: 450px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.2);
+    
+  }
+  
+  .left-box, .right-box {
+    flex: 1;
+    /* height: 100%; */
+  }
+  
+  .left-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  
+  .right-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+  } 
+  
+  .input-display {
+    font-size: 22px;
+    padding: 10px;
+    width: 60%;
+    margin-bottom: 20px;
+    text-align: center;
+    border: 1px solid #b3b3b8;
+    border-radius: 5px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.2);
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.2);
+    
+  }
+
+  input::-webkit-input-placeholder {
+    color: #b3b3b8;
+    font-family: monospace;
+    opacity: 0.8;
+    font-size: 15px;
+  }
+ 
+  footer {
+    position: fixed;
+    font-size: small;
+    bottom: 0;
+    left: 50%;
+    width: 50%;
+    color: rgb(174, 168, 168);
+    text-emphasis-color: rgb(250, 250, 250);
+    text-align: right;
+    padding: 0, 0;
+  }
+  footer p {
+    margin: 0;
+  } 
+
+
+.logo-image {
+    width: 200px;
+    height: auto;
+    animation: slide 2s infinite alternate;
+}
+
+@keyframes slide {
+    from{
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(50px);
+    }
+}
+#form-title::after {
+    content: "|";
+    color: rgb(85, 84, 125);
+    animation: blink 1s infinite;
+}
+@keyframes blink {
+    0%, 50%, 100% { opacity: 1;}
+    25%, 75% { opacity: 0;}
+}

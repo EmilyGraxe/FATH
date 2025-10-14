@@ -1,0 +1,1333 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Home| Fath System</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      content="A fully featured admin theme which can be used to build CRM, CMS, etc."
+      name="description"
+    />
+    <meta content="Coderthemes" name="author" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <!-- App favicon -->
+    <link rel="shortcut icon" href="{% static 'img/logofinal.PNG' %}" />
+
+    <!-- plugin css -->
+    <link
+      href="{% static 'assets/libs/admin-resources/jquery.vectormap/jquery-jvectormap-1.2.2.css' %}"
+      rel="stylesheet"
+      type="text/css"
+    />
+
+    <!-- App css -->
+    <link
+      href="{% static 'assets/css/bootstrap-saas.min.css' %}"
+      rel="stylesheet"
+      type="text/css"
+      id="bs-default-stylesheet"
+    />
+    <link
+      href="{% static 'assets/css/app-saas.min.css' %}"
+      rel="stylesheet"
+      type="text/css"
+      id="app-default-stylesheet"
+    />
+
+    <link
+      href="{% static 'assets/css/bootstrap-saas-dark.min.css' %}"
+      rel="stylesheet"
+      type="text/css"
+      id="bs-dark-stylesheet"
+      disabled
+    />
+    <link
+      href="{% static 'assets/css/app-saas-dark.min.css' %}"
+      rel="stylesheet"
+      type="text/css"
+      id="app-dark-stylesheet"
+      disabled
+    />
+
+    <!-- icons -->
+    <link
+      href="{% static 'assets/css/icons.min.css' %}"
+      rel="stylesheet"
+      type="text/css"
+    />
+  </head>
+
+  <body
+    data-layout='{"mode": "light", "width": "fluid", "menuPosition": "fixed", "sidebar": { "color": "light", "size": "default", "showuser": false}, "topbar": {"color": "dark"}, "showRightSidebarOnPageLoad": true}'
+  >
+    <!-- Begin page -->
+    <div id="wrapper">
+      <!-- Topbar Start -->
+      <div class="navbar-custom" style="background-color: rgb(28, 41, 53)">
+        <div class="container-fluid">
+          <ul class="list-unstyled topnav-menu float-right mb-0">
+            <li class="d-none d-lg-block">
+              <form class="app-search">
+                <div class="app-search-box dropdown">
+                  <div class="input-group">
+                    <span
+                      style="
+                        align-content: center;
+                        padding-top: 10px;
+                        color: white;
+                        white-space: nowrap;
+                      "
+                      >FATH MANAGEMENT SYSTEM</span
+                    >
+                  </div>
+                </div>
+              </form>
+            </li>
+
+            <!-- <li class="dropdown d-inline-block d-lg-none">
+                            <a class="nav-link dropdown-toggle arrow-none waves-effect waves-light" data-toggle="dropdown" href="#" role="button" aria-haspopup="false" aria-expanded="false">
+                                <i class="fe-search noti-icon"></i>
+                            </a>
+                            <div class="dropdown-menu dropdown-lg dropdown-menu-right p-0">
+                                <form class="p-3">
+                                    <input type="text" class="form-control" placeholder="Search ..." aria-label="Recipient's username">
+                                </form>
+                            </div>
+                        </li> -->
+
+            <li class="dropdown d-none d-lg-inline-block">
+              <a
+                class="nav-link dropdown-toggle arrow-none waves-effect waves-light"
+                data-toggle="fullscreen"
+                href="#"
+              >
+                <i class="fe-maximize noti-icon"></i>
+              </a>
+            </li>
+
+            <li class="dropdown d-none d-lg-inline-block topbar-dropdown">
+              <a
+                class="nav-link dropdown-toggle arrow-none waves-effect waves-light"
+                data-toggle="dropdown"
+                href="#"
+                role="button"
+                aria-haspopup="false"
+                aria-expanded="false"
+              >
+                <i class="fe-grid noti-icon"></i>
+              </a>
+              <div class="dropdown-menu dropdown-lg dropdown-menu-right">
+                <div class="p-lg-1">
+                  <div class="row no-gutters">
+                    <div class="col">
+                      <a class="dropdown-icon-item" href="#">
+                        <img
+                          src="{% static 'assets/images/brands/email.jpeg' %}"
+                          alt="email"
+                        />
+                        <span>Email</span>
+                      </a>
+                    </div>
+                    <div class="col">
+                      <a class="dropdown-icon-item" href="#">
+                        <img
+                          src="{% static 'assets/images/brands/calender.png' %}"
+                          alt="calender"
+                        />
+                        <span>Calender</span>
+                      </a>
+                    </div>
+                    <div class="col">
+                      <a class="dropdown-icon-item" href="#">
+                        <img
+                          src="{% static 'assets/images/brands/projects.png' %}"
+                          alt="projects"
+                        />
+                        <span>Projects</span>
+                      </a>
+                    </div>
+                  </div>
+
+                  <div class="row no-gutters">
+                    <div class="col">
+                      <a class="dropdown-icon-item" href="#">
+                        <img
+                          src="{% static 'assets/images/brands/tasks.jpeg' %}"
+                          alt="bitbucket"
+                        />
+                        <span>Tasks</span>
+                      </a>
+                    </div>
+                    <div class="col">
+                      <a class="dropdown-icon-item" href="#">
+                        <img
+                          src="{% static 'assets/images/brands/contact.jpeg' %}"
+                          alt="dropbox"
+                        />
+                        <span>Contacts</span>
+                      </a>
+                    </div>
+                    <div class="col">
+                      <a class="dropdown-icon-item" href="#">
+                        <img
+                          src="{% static 'assets/images/brands/Documentslogo.jpeg' %}"
+                          alt="docs"
+                        />
+                        <span>Documentation</span>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </li>
+
+            <li class="dropdown d-none d-lg-inline-block topbar-dropdown">
+              <a
+                class="nav-link dropdown-toggle arrow-none waves-effect waves-light"
+                data-toggle="dropdown"
+                href="#"
+                role="button"
+                aria-haspopup="false"
+                aria-expanded="false"
+              >
+                <img
+                  style="width: 30px; height: 22px"
+                  src="{% static 'assets/images/flags/ug.png' %}"
+                  alt="user-image"
+                  height="16"
+                />
+              </a>
+            </li>
+
+            <li class="dropdown notification-list topbar-dropdown">
+              <a
+                class="nav-link dropdown-toggle waves-effect waves-light"
+                data-toggle="dropdown"
+                href="#"
+                role="button"
+                aria-haspopup="false"
+                aria-expanded="false"
+              >
+                <i class="fe-bell noti-icon"></i>
+                <span class="badge badge-danger rounded-circle noti-icon-badge"
+                  >9</span
+                >
+              </a>
+              <div class="dropdown-menu dropdown-menu-right dropdown-lg">
+                <!-- item-->
+                <div class="dropdown-item noti-title">
+                  <h5 class="m-0">
+                    <span class="float-right">
+                      <a href="" class="text-dark">
+                        <small>Clear All</small>
+                      </a> </span
+                    >Notification
+                  </h5>
+                </div>
+
+                <div class="noti-scroll" data-simplebar>
+                  <!-- item-->
+                  <a
+                    href="javascript:void(0);"
+                    class="dropdown-item notify-item active"
+                  >
+                    <div class="notify-icon">
+                      <img
+                        src="../assets/images/users/user-1.jpg"
+                        class="img-fluid rounded-circle"
+                        alt=""
+                      />
+                    </div>
+                    <p class="notify-details">Cristina Pride</p>
+                    <p class="text-muted mb-0 user-msg">
+                      <small
+                        >Hi, How are you? What about our next meeting</small
+                      >
+                    </p>
+                  </a>
+
+                  <!-- item-->
+                  <a
+                    href="javascript:void(0);"
+                    class="dropdown-item notify-item"
+                  >
+                    <div class="notify-icon bg-primary">
+                      <i class="mdi mdi-comment-account-outline"></i>
+                    </div>
+                    <p class="notify-details">
+                      Caleb Flakelar commented on Admin
+                      <small class="text-muted">1 min ago</small>
+                    </p>
+                  </a>
+
+                  <!-- item-->
+                  <a
+                    href="javascript:void(0);"
+                    class="dropdown-item notify-item"
+                  >
+                    <div class="notify-icon">
+                      <img
+                        src="../assets/images/users/user-4.jpg"
+                        class="img-fluid rounded-circle"
+                        alt=""
+                      />
+                    </div>
+                    <p class="notify-details">Karen Robinson</p>
+                    <p class="text-muted mb-0 user-msg">
+                      <small
+                        >Wow ! this admin looks good and awesome design</small
+                      >
+                    </p>
+                  </a>
+
+                  <!-- item-->
+                  <a
+                    href="javascript:void(0);"
+                    class="dropdown-item notify-item"
+                  >
+                    <div class="notify-icon bg-warning">
+                      <i class="mdi mdi-account-plus"></i>
+                    </div>
+                    <p class="notify-details">
+                      New user registered.
+                      <small class="text-muted">5 hours ago</small>
+                    </p>
+                  </a>
+
+                  <!-- item-->
+                  <a
+                    href="javascript:void(0);"
+                    class="dropdown-item notify-item"
+                  >
+                    <div class="notify-icon bg-info">
+                      <i class="mdi mdi-comment-account-outline"></i>
+                    </div>
+                    <p class="notify-details">
+                      Caleb Flakelar commented on Admin
+                      <small class="text-muted">4 days ago</small>
+                    </p>
+                  </a>
+
+                  <!-- item-->
+                  <a
+                    href="javascript:void(0);"
+                    class="dropdown-item notify-item"
+                  >
+                    <div class="notify-icon bg-secondary">
+                      <i class="mdi mdi-heart"></i>
+                    </div>
+                    <p class="notify-details">
+                      Carlos Crouch liked
+                      <b>Admin</b>
+                      <small class="text-muted">13 days ago</small>
+                    </p>
+                  </a>
+                </div>
+
+                <!-- All-->
+                <a
+                  href="javascript:void(0);"
+                  class="dropdown-item text-center text-primary notify-item notify-all"
+                >
+                  View all
+                  <i class="fe-arrow-right"></i>
+                </a>
+              </div>
+            </li>
+
+            <li class="dropdown notification-list topbar-dropdown">
+              <a
+                class="nav-link dropdown-toggle nav-user mr-0 waves-effect waves-light"
+                data-toggle="dropdown"
+                href="#"
+                role="button"
+                aria-haspopup="false"
+                aria-expanded="false"
+              >
+                <img
+                  src="{% static 'assets/images/users/user-9.jpg' %}"
+                  alt="user-image"
+                  class="rounded-circle"
+                />
+                <span class="pro-user-name ml-1">
+                  Emily <i class="mdi mdi-chevron-down"></i>
+                </span>
+              </a>
+              <div class="dropdown-menu dropdown-menu-right profile-dropdown">
+                <!-- item-->
+                <div class="dropdown-header noti-title">
+                  <h6 class="text-overflow m-0">Welcome !</h6>
+                </div>
+
+                <!-- item-->
+                <a href="javascript:void(0);" class="dropdown-item notify-item">
+                  <i class="fe-user"></i>
+                  <span>My Account</span>
+                </a>
+
+                <!-- item-->
+                <a href="javascript:void(0);" class="dropdown-item notify-item">
+                  <i class="fe-settings"></i>
+                  <span>Settings</span>
+                </a>
+
+                <!-- item-->
+                <a href="javascript:void(0);" class="dropdown-item notify-item">
+                  <i class="fe-lock"></i>
+                  <span>Lock Screen</span>
+                </a>
+
+                <div class="dropdown-divider"></div>
+
+                <!-- item-->
+                <a href="javascript:void(0);" class="dropdown-item notify-item">
+                  <i class="fe-log-out"></i>
+                  <span>Logout</span>
+                </a>
+              </div>
+            </li>
+
+            <li class="dropdown notification-list">
+              <a
+                href="javascript:void(0);"
+                class="nav-link right-bar-toggle waves-effect waves-light"
+              >
+                <i class="fe-settings noti-icon"></i>
+              </a>
+            </li>
+          </ul>
+
+          <!-- LOGO -->
+          <div class="logo-box">
+           
+            <a href="#" class="logo logo-light text-center">
+              <span class="logo-sm">
+                <img
+                  src="{% static 'img/logofinal.png' %}"
+                  alt=""
+                  height="60"
+                />
+              </span>
+              <span class="logo-lg">
+                <img
+                  src="{% static 'img/logofinal.png' %}"
+                  alt=""
+                  height="60"
+                />
+              </span>
+            </a>
+          </div>
+
+          <ul class="list-unstyled topnav-menu topnav-menu-left m-0">
+            <li>
+              <button class="button-menu-mobile waves-effect waves-light">
+                <i class="fe-menu"></i>
+              </button>
+            </li>
+
+            <li>
+              <!-- Mobile menu toggle (Horizontal Layout)-->
+              <a
+                class="navbar-toggle nav-link"
+                data-toggle="collapse"
+                data-target="#topnav-menu-content"
+              >
+                <div class="lines">
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                </div>
+              </a>
+              <!-- End mobile menu toggle-->
+            </li>
+          </ul>
+        </div>
+      </div>
+      <!-- end Topbar -->
+
+      <!-- ========== Left Sidebar Start ========== -->
+      <div class="left-side-menu">
+        <div class="h-100" data-simplebar>
+          <!-- User box -->
+          <!-- <div class="user-box text-center">
+                        <img src="{% static 'assets/images/users/user-1.jpg' %}" alt="user-img" title="Mat Helme"
+                            class="rounded-circle avatar-md">
+                        <div class="dropdown">
+                            <a href="javascript: void(0);" class="text-dark dropdown-toggle h5 mt-2 mb-1 d-block"
+                                data-toggle="dropdown">James Kennedy</a>
+                            <div class="dropdown-menu user-pro-dropdown">
+
+                                <!-- item--
+                                <a href="javascript:void(0);" class="dropdown-item notify-item">
+                                    <i class="fe-user mr-1"></i>
+                                    <!-- <span>My Account</span> --
+                                </a>
+
+                                <!-- item--
+                                <a href="javascript:void(0);" class="dropdown-item notify-item">
+                                    <i class="fe-settings mr-1"></i>
+                                    <span>Settings</span>
+                                </a>
+
+                                <!-- item--
+                                <a href="javascript:void(0);" class="dropdown-item notify-item">
+                                    <i class="fe-lock mr-1"></i>
+                                    <span>Lock Screen</span>
+                                </a>
+
+                                <!-- item--
+                                <a href="javascript:void(0);" class="dropdown-item notify-item">
+                                    <i class="fe-log-out mr-1"></i>
+                                    <span>Logout</span>
+                                </a>
+
+                            </div>
+                        </div>
+                        <p class="text-muted">Admin Head</p>
+                    </div> -->
+
+          <!--- Sidemenu -->
+          <div id="sidebar-menu">
+            <ul id="side-menu">
+              <li class="menu-title">Navigation</li>
+
+              <li>
+                <a href="#sidebarDashboards" data-toggle="collapse">
+                  <i data-feather="airplay"></i>
+                  <span class="badge badge-success badge-pill float-right"
+                    >4</span
+                  >
+                  <span> Dashboards </span>
+                </a>
+                <div class="collapse" id="sidebarDashboards">
+                  <ul class="nav-second-level">
+                    <li>
+                      <a href="{% url 'dashboard1' %}">Manage Property</a>
+                    </li>
+                    <li>
+                      <a href="dashboard-2.html">Manage Rent</a>
+                    </li>
+                    <li>
+                      <a href="dashboard-3.html">Manage Commissions</a>
+                    </li>
+                    <li>
+                      <a style="white-space: nowrap" href="dashboard-4.html"
+                        >Manage Owners & Tenants</a
+                      >
+                    </li>
+                  </ul>
+                </div>
+              </li>
+
+              <li class="menu-title mt-2">Apps</li>
+
+              <li>
+                <a href="{% url 'calender' %}">
+                  <i data-feather="calendar"></i>
+                  <span> Calendar </span>
+                </a>
+              </li>
+
+              <li>
+                <a href="#sidebarEmail" data-toggle="collapse">
+                  <i data-feather="mail"></i>
+                  <span> Email </span>
+                  <span class="menu-arrow"></span>
+                </a>
+                <div class="collapse" id="sidebarEmail">
+                  <ul class="nav-second-level">
+                    <li>
+                      <a href="email-inbox.html">Inbox</a>
+                    </li>
+                    <li>
+                      <a href="email-read.html">Read Email</a>
+                    </li>
+                    <li>
+                      <a href="email-compose.html">Compose Email</a>
+                    </li>
+                    <li>
+                      <a href="email-templates.html">Email Templates</a>
+                    </li>
+                  </ul>
+                </div>
+              </li>
+
+              <li>
+                <a href="#sidebarProjects" data-toggle="collapse">
+                  <i data-feather="briefcase"></i>
+                  <span> Projects </span>
+                  <span class="menu-arrow"></span>
+                </a>
+                <div class="collapse" id="sidebarProjects">
+                  <ul class="nav-second-level">
+                    <li>
+                      <a href="project-list.html">List</a>
+                    </li>
+                    <li>
+                      <a href="project-detail.html">Detail</a>
+                    </li>
+                    <li>
+                      <a href="project-create.html">Create Project</a>
+                    </li>
+                  </ul>
+                </div>
+              </li>
+
+              <li>
+                <a href="#sidebarTasks" data-toggle="collapse">
+                  <i data-feather="clipboard"></i>
+                  <span> Tasks </span>
+                  <span class="menu-arrow"></span>
+                </a>
+                <div class="collapse" id="sidebarTasks">
+                  <ul class="nav-second-level">
+                    <li>
+                      <a href="task-list.html">List</a>
+                    </li>
+                    <li>
+                      <a href="task-details.html">Details</a>
+                    </li>
+                    <li>
+                      <a href="task-kanban-board.html">Kanban Board</a>
+                    </li>
+                  </ul>
+                </div>
+              </li>
+
+              <li>
+                <a href="#sidebarContacts" data-toggle="collapse">
+                <i data-feather="users"></i>
+
+                  <span> Contacts </span>
+                  <span class="menu-arrow"></span>
+                </a>
+                <div class="collapse" id="sidebarContacts">
+                  <ul class="nav-second-level">
+                    <li>
+                      <a href="contacts-list.html">Contacts List</a>
+                    </li>
+                    <li>
+                      <a href="contacts-profile.html">Profile</a>
+                    </li>
+                  </ul>
+                </div>
+              </li>
+              <li>
+                <a href="#sidebarCrm" data-toggle="collapse">
+                <i data-feather="book"></i>
+                  <span> Documentation </span>
+                  <span class="menu-arrow"></span>
+                </a>
+                <div class="collapse" id="sidebarCrm">
+                  <ul class="nav-second-level">
+                    <li>
+                      <a href="project-list.html">
+                         <i data-feather="bookmark"></i>
+                         <span>Tenant Ledger</span></a>
+                    </li>
+                    <li>
+                      <a href="#sidebarTickets" data-toggle="collapse">
+                      <i data-feather="folder-plus"></i>
+
+                        <!-- <i data-feather="aperture"></i> -->
+                        <span> Reporting </span>
+                        <span class="menu-arrow"></span>
+                      </a>
+                      <div class="collapse" id="sidebarTickets">
+                        <ul class="nav-second-level">
+                          <li>
+                            <a href="tickets-list.html">List</a>
+                          </li>
+                          <li>
+                            <a href="tickets-detail.html">Detail</a>
+                          </li>
+                        </ul>
+                      </div>
+                    </li>
+                  </ul>
+                </div>
+              </li>
+
+              <li class="menu-title mt-2">Custom</li>
+
+              <li>
+                <a href="#sidebarAuth" data-toggle="collapse">
+                  <i data-feather="file-text"></i>
+                  <span>Auth Pages </span>
+                  <span class="menu-arrow"></span>
+                </a>
+                <div class="collapse" id="sidebarAuth">
+                  <ul class="nav-second-level">
+                    
+                    <li>
+                      <a href="auth-register.html">Register A user</a>
+                    </li>
+                   
+                    <li>
+                      <a href="auth-recoverpw.html">Recover Password</a>
+                    </li>
+                   
+                    <li>
+                      <a href="auth-lock-screen.html">Lock Screen</a>
+                    </li>
+                    
+                    <li>
+                      <a href="auth-logout.html">Logout</a>
+                    </li>
+
+                    <li><a href="auth-login.html">Delete User</a></li>
+                    
+                    <li>
+                      <a href="auth-confirm-mail.html">Confirm Mail</a>
+                    </li>
+                   
+                  </ul>
+                </div>
+              </li>
+            </ul>
+          </div>
+          <!-- End Sidebar -->
+
+          <div class="clearfix"></div>
+        </div>
+        <!-- Sidebar -left -->
+      </div>
+      <!-- Left Sidebar End -->
+
+      <!-- ============================================================== -->
+      <!-- Start Page Content here -->
+      <!-- ============================================================== -->
+
+      <div class="content-page">
+        <div class="content">
+          <!-- Start Content-->
+          <div class="container-fluid">
+            <!-- start page title -->
+            <div class="row">
+              <div class="col-12">
+                <div class="page-title-box">
+                  <div class="page-title-right">
+                    <ol class="breadcrumb m-0">
+                      <li class="breadcrumb-item">
+                        <a href="javascript: void(0);">Fath</a>
+                      </li>
+                      <li class="breadcrumb-item">
+                        <a href="javascript: void(0);">Home</a>
+                      </li>
+                      <li class="breadcrumb-item active">Stats</li>
+                    </ol>
+                  </div>
+                  <h4 class="page-title">Stats</h4>
+                </div>
+              </div>
+            </div>
+            <!-- end page title -->
+
+            <div class="row">
+              <div class="col-md-6 col-xl-3">
+                <div class="card-box">
+                  <div class="row">
+                    <div class="col-6">
+                      <div class="avatar-sm bg-primary rounded">
+                        <i
+                          class="fe-aperture avatar-title font-22 text-white"
+                        ></i>
+                      </div>
+                    </div>
+                    <div class="col-6">
+                      <div class="text-right">
+                        <h3 class="text-dark my-1">
+                          <span data-plugin="counterup">12,145</span>+
+                        </h3>
+                        <p class="text-muted mb-1 text-truncate">Buildings</p>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="mt-3">
+                    <h6 class="text-uppercase">
+                      Property <span class="float-right">60%</span>
+                    </h6>
+                    <div class="progress progress-sm m-0">
+                      <div
+                        class="progress-bar bg-primary"
+                        role="progressbar"
+                        aria-valuenow="60"
+                        aria-valuemin="0"
+                        aria-valuemax="100"
+                        style="width: 60%"
+                      >
+                        <span class="sr-only">60% Complete</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <!-- end card-box-->
+              </div>
+              <!-- end col -->
+
+              <div class="col-md-6 col-xl-3">
+                <div class="card-box">
+                  <div class="row">
+                    <div class="col-6">
+                      <div class="avatar-sm bg-success rounded">
+                        <i
+                          class="fe-shopping-cart avatar-title font-22 text-white"
+                        ></i>
+                      </div>
+                    </div>
+                    <div class="col-6">
+                      <div class="text-right">
+                        <h3 class="text-dark my-1">
+                          <span data-plugin="counterup">1576</span>+
+                        </h3>
+                        <p class="text-muted mb-1 text-truncate">Tenants</p>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="mt-3">
+                    <h6 class="text-uppercase">
+                      Renting <span class="float-right">49%</span>
+                    </h6>
+                    <div class="progress progress-sm m-0">
+                      <div
+                        class="progress-bar bg-success"
+                        role="progressbar"
+                        aria-valuenow="49"
+                        aria-valuemin="0"
+                        aria-valuemax="100"
+                        style="width: 49%"
+                      >
+                        <span class="sr-only">49% Complete</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <!-- end card-box-->
+              </div>
+              <!-- end col -->
+
+              <div class="col-md-6 col-xl-3">
+                <div class="card-box">
+                  <div class="row">
+                    <div class="col-6">
+                      <div class="avatar-sm bg-warning rounded">
+                        <i
+                          class="fe-bar-chart-2 avatar-title font-22 text-white"
+                        ></i>
+                      </div>
+                    </div>
+                    <div class="col-6">
+                      <div class="text-right">
+                        <h3 class="text-dark my-1">
+                          <span data-plugin="counterup">89</span>+
+                        </h3>
+                        <p class="text-muted mb-1 text-truncate">Alerts</p>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="mt-3">
+                    <h6 class="text-uppercase">
+                      Maintenance <span class="float-right">18%</span>
+                    </h6>
+                    <div class="progress progress-sm m-0">
+                      <div
+                        class="progress-bar bg-warning"
+                        role="progressbar"
+                        aria-valuenow="18"
+                        aria-valuemin="0"
+                        aria-valuemax="100"
+                        style="width: 18%"
+                      >
+                        <span class="sr-only">18% Complete</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <!-- end card-box-->
+              </div>
+              <!-- end col -->
+
+              <div class="col-md-6 col-xl-3">
+                <div class="card-box">
+                  <div class="row">
+                    <div class="col-6">
+                      <div class="avatar-sm bg-info rounded">
+                        <i class="fe-cpu avatar-title font-22 text-white"></i>
+                      </div>
+                    </div>
+                    <div class="col-6">
+                      <div class="text-right">
+                        <h3 class="text-dark my-1">
+                          <span data-plugin="counterup">178</span>
+                        </h3>
+                        <p class="text-muted mb-1 text-truncate">
+                          Available Rentals
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="mt-3">
+                    <h6 class="text-uppercase">
+                      To Let <span class="float-right">74%</span>
+                    </h6>
+                    <div class="progress progress-sm m-0">
+                      <div
+                        class="progress-bar bg-info"
+                        role="progressbar"
+                        aria-valuenow="74"
+                        aria-valuemin="0"
+                        aria-valuemax="100"
+                        style="width: 74%"
+                      >
+                        <span class="sr-only">74% Complete</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <!-- end card-box-->
+              </div>
+              <!-- end col -->
+            </div>
+            <!-- end row -->
+
+            <!-- end row -->
+
+            <!-- end row -->
+          </div>
+          <!-- container -->
+        </div>
+        <!-- content -->
+
+        <!-- Footer Start -->
+        <footer class="footer">
+          <div class="container-fluid">
+            <div class="row">
+              <div class="col-md-6">
+                2025 -
+                <script>
+                  document.write(new Date().getFullYear());
+                </script>
+                &copy; FathProperty <a href="">Management</a>
+              </div>
+              <div class="col-md-6">
+                <div class="text-md-right footer-links d-none d-sm-block">
+                  <a href="javascript:void(0);">About Us</a>
+                  <a href="javascript:void(0);">Help</a>
+                  <a href="javascript:void(0);">Contact Us</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </footer>
+        <!-- end Footer -->
+      </div>
+
+      <!-- ============================================================== -->
+      <!-- End Page content -->
+      <!-- ============================================================== -->
+    </div>
+    <!-- END wrapper -->
+
+    <!-- Right Sidebar -->
+    <div class="right-bar">
+      <div data-simplebar class="h-100">
+        <!-- Nav tabs -->
+        <ul class="nav nav-tabs nav-bordered nav-justified" role="tablist">
+          <li class="nav-item">
+            <a
+              class="nav-link py-2"
+              data-toggle="tab"
+              href="#chat-tab"
+              role="tab"
+            >
+              <i class="mdi mdi-message-text d-block font-22 my-1"></i>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a
+              class="nav-link py-2"
+              data-toggle="tab"
+              href="#tasks-tab"
+              role="tab"
+            >
+              <i class="mdi mdi-format-list-checkbox d-block font-22 my-1"></i>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a
+              class="nav-link py-2 active"
+              data-toggle="tab"
+              href="#settings-tab"
+              role="tab"
+            >
+              <i class="mdi mdi-cog-outline d-block font-22 my-1"></i>
+            </a>
+          </li>
+        </ul>
+
+        <!-- Tab panes -->
+        <div class="tab-content pt-0">
+          <div class="tab-pane" id="chat-tab" role="tabpanel">
+            <form class="search-bar p-3">
+              <div class="position-relative">
+                <input
+                  type="text"
+                  class="form-control"
+                  placeholder="Search..."
+                />
+                <span class="mdi mdi-magnify"></span>
+              </div>
+            </form>
+
+            <h6 class="font-weight-medium px-3 mt-2 text-uppercase">
+              Serach for:
+            </h6>
+
+            <div class="p-2">
+              <a
+                href="javascript: void(0);"
+                class="text-reset notification-item pl-3 mb-2 d-block"
+              >
+                <i
+                  class="mdi mdi-checkbox-blank-circle-outline mr-1 text-success"
+                ></i>
+                <span class="mb-0 mt-1">Rentals</span>
+              </a>
+
+              <a
+                href="javascript: void(0);"
+                class="text-reset notification-item pl-3 mb-2 d-block"
+              >
+                <i
+                  class="mdi mdi-checkbox-blank-circle-outline mr-1 text-warning"
+                ></i>
+                <span class="mb-0 mt-1">Tenants</span>
+              </a>
+
+              <a
+                href="javascript: void(0);"
+                class="text-reset notification-item pl-3 mb-2 d-block"
+              >
+                <i
+                  class="mdi mdi-checkbox-blank-circle-outline mr-1 text-danger"
+                ></i>
+                <span class="mb-0 mt-1">Owners</span>
+              </a>
+
+              <a
+                href="javascript: void(0);"
+                class="text-reset notification-item pl-3 d-block"
+              >
+                <i class="mdi mdi-checkbox-blank-circle-outline mr-1"></i>
+                <span class="mb-0 mt-1">Users</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="tab-pane" id="tasks-tab" role="tabpanel">
+            <h6 class="font-weight-medium p-3 m-0 text-uppercase">
+              Working Tasks
+            </h6>
+            <div class="px-2">
+              <a
+                href="javascript: void(0);"
+                class="text-reset item-hovered d-block p-2"
+              >
+                <p class="text-muted mb-0">
+                  Rent collection<span class="float-right">75%</span>
+                </p>
+                <div class="progress mt-2" style="height: 4px">
+                  <div
+                    class="progress-bar bg-success"
+                    role="progressbar"
+                    style="width: 75%"
+                    aria-valuenow="75"
+                    aria-valuemin="0"
+                    aria-valuemax="100"
+                  ></div>
+                </div>
+              </a>
+
+              <a
+                href="javascript: void(0);"
+                class="text-reset item-hovered d-block p-2"
+              >
+                <p class="text-muted mb-0">
+                  Maintenance<span class="float-right">37%</span>
+                </p>
+                <div class="progress mt-2" style="height: 4px">
+                  <div
+                    class="progress-bar bg-info"
+                    role="progressbar"
+                    style="width: 37%"
+                    aria-valuenow="37"
+                    aria-valuemin="0"
+                    aria-valuemax="100"
+                  ></div>
+                </div>
+              </a>
+
+              <a
+                href="javascript: void(0);"
+                class="text-reset item-hovered d-block p-2"
+              >
+                <p class="text-muted mb-0">
+                  Commision payment<span class="float-right">52%</span>
+                </p>
+                <div class="progress mt-2" style="height: 4px">
+                  <div
+                    class="progress-bar bg-warning"
+                    role="progressbar"
+                    style="width: 52%"
+                    aria-valuenow="52"
+                    aria-valuemin="0"
+                    aria-valuemax="100"
+                  ></div>
+                </div>
+              </a>
+            </div>
+
+            <h6 class="font-weight-medium px-3 mb-0 mt-4 text-uppercase">
+              Upcoming Tasks
+            </h6>
+
+            <div class="p-2">
+              <a
+                href="javascript: void(0);"
+                class="text-reset item-hovered d-block p-2"
+              >
+                <p class="text-muted mb-0">
+                  Commision Reporting<span class="float-right">12%</span>
+                </p>
+                <div class="progress mt-2" style="height: 4px">
+                  <div
+                    class="progress-bar bg-danger"
+                    role="progressbar"
+                    style="width: 12%"
+                    aria-valuenow="12"
+                    aria-valuemin="0"
+                    aria-valuemax="100"
+                  ></div>
+                </div>
+              </a>
+
+              <!-- <a href="javascript: void(0);" class="text-reset item-hovered d-block p-2">
+                                <p class="text-muted mb-0">Redesign Website<span class="float-right">67%</span></p>
+                                <div class="progress mt-2" style="height: 4px;">
+                                    <div class="progress-bar bg-primary" role="progressbar" style="width: 67%" aria-valuenow="67" aria-valuemin="0" aria-valuemax="100"></div>
+                                </div>
+                            </a> -->
+
+              <!-- <a href="javascript: void(0);" class="text-reset item-hovered d-block p-2">
+                                <p class="text-muted mb-0">New Admin Design<span class="float-right">84%</span></p>
+                                <div class="progress mt-2" style="height: 4px;">
+                                    <div class="progress-bar bg-success" role="progressbar" style="width: 84%" aria-valuenow="84" aria-valuemin="0" aria-valuemax="100"></div>
+                                </div>
+                            </a> -->
+            </div>
+
+            <div class="p-3 mt-2">
+              <a
+                href="javascript: void(0);"
+                class="btn btn-success btn-block waves-effect waves-light"
+                >Create Task</a
+              >
+            </div>
+          </div>
+          <div class="tab-pane active" id="settings-tab" role="tabpanel">
+            <h6
+              class="font-weight-medium px-3 m-0 py-2 font-13 text-uppercase bg-light"
+            >
+              <span class="d-block py-1">Theme Settings</span>
+            </h6>
+
+            <div class="p-3">
+              <div class="alert alert-warning" role="alert">
+                <strong>Customize </strong> the overall color scheme, sidebar
+                menu, etc.
+              </div>
+
+              <h6 class="font-weight-medium font-14 mt-4 mb-2 pb-1">
+                Color Scheme
+              </h6>
+              <div class="custom-control custom-switch mb-1">
+                <input
+                  type="radio"
+                  class="custom-control-input"
+                  name="color-scheme-mode"
+                  value="light"
+                  id="light-mode-check"
+                  checked
+                />
+                <label class="custom-control-label" for="light-mode-check"
+                  >Light Mode</label
+                >
+              </div>
+
+              <div class="custom-control custom-switch mb-1">
+                <input
+                  type="radio"
+                  class="custom-control-input"
+                  name="color-scheme-mode"
+                  value="dark"
+                  id="dark-mode-check"
+                />
+                <label class="custom-control-label" for="dark-mode-check"
+                  >Dark Mode</label
+                >
+              </div>
+
+              <!-- Width -->
+              <h6 class="font-weight-medium font-14 mt-4 mb-2 pb-1">Width</h6>
+              <div class="custom-control custom-switch mb-1">
+                <input
+                  type="radio"
+                  class="custom-control-input"
+                  name="width"
+                  value="fluid"
+                  id="fluid-check"
+                  checked
+                />
+                <label class="custom-control-label" for="fluid-check"
+                  >Fluid</label
+                >
+              </div>
+              <div class="custom-control custom-switch mb-1">
+                <input
+                  type="radio"
+                  class="custom-control-input"
+                  name="width"
+                  value="boxed"
+                  id="boxed-check"
+                />
+                <label class="custom-control-label" for="boxed-check"
+                  >Boxed</label
+                >
+              </div>
+
+              <!-- Left Sidebar-->
+              <h6 class="font-weight-medium font-14 mt-4 mb-2 pb-1">
+                Left Sidebar Color
+              </h6>
+
+              <div class="custom-control custom-switch mb-1">
+                <input
+                  type="radio"
+                  class="custom-control-input"
+                  name="leftsidebar-color"
+                  value="light"
+                  id="light-check"
+                  checked
+                />
+                <label class="custom-control-label" for="light-check"
+                  >Light</label
+                >
+              </div>
+
+              <div class="custom-control custom-switch mb-1">
+                <input
+                  type="radio"
+                  class="custom-control-input"
+                  name="leftsidebar-color"
+                  value="dark"
+                  id="dark-check"
+                />
+                <label class="custom-control-label" for="dark-check"
+                  >Dark</label
+                >
+              </div>
+
+              <div class="custom-control custom-switch mb-1">
+                <input
+                  type="radio"
+                  class="custom-control-input"
+                  name="leftsidebar-color"
+                  value="brand"
+                  id="brand-check"
+                />
+                <label class="custom-control-label" for="brand-check"
+                  >Brand</label
+                >
+              </div>
+
+              <div class="custom-control custom-switch mb-3">
+                <input
+                  type="radio"
+                  class="custom-control-input"
+                  name="leftsidebar-color"
+                  value="gradient"
+                  id="gradient-check"
+                />
+                <label class="custom-control-label" for="gradient-check"
+                  >Gradient</label
+                >
+              </div>
+
+              <!-- Topbar -->
+              <h6 class="font-weight-medium font-14 mt-4 mb-2 pb-1">Topbar</h6>
+
+              <div class="custom-control custom-switch mb-1">
+                <input
+                  type="radio"
+                  class="custom-control-input"
+                  name="topbar-color"
+                  value="dark"
+                  id="darktopbar-check"
+                  checked
+                />
+                <label class="custom-control-label" for="darktopbar-check"
+                  >Dark</label
+                >
+              </div>
+
+              <div class="custom-control custom-switch mb-1">
+                <input
+                  type="radio"
+                  class="custom-control-input"
+                  name="topbar-color"
+                  value="light"
+                  id="lighttopbar-check"
+                />
+                <label class="custom-control-label" for="lighttopbar-check"
+                  >Light</label
+                >
+              </div>
+
+              <button class="btn btn-primary btn-block mt-4" id="resetBtn">
+                Reset to Default
+              </button>
+
+              <a
+                href="{% url 'dashboard' %}"
+                class="btn btn-danger btn-block mt-3"
+                target="_blank"
+                ><i class="mdi mdi-basket mr-1"></i><span><-</span> Back</a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- end slimscroll-menu-->
+    </div>
+    <!-- /Right-bar -->
+
+    <!-- Right bar overlay-->
+    <div class="rightbar-overlay"></div>
+
+    <!-- Vendor js -->
+    <script src="{% static 'assets/js/vendor.min.js' %}"></script>
+
+    <!-- Plugins js-->
+    <script src="{% static 'assets/libs/jquery-sparkline/jquery.sparkline.min.js' %}"></script>
+    <script src="{% static 'assets/libs/admin-resources/jquery.vectormap/jquery-jvectormap-1.2.2.min.js'}"></script>
+    <script src="{% static 'assets/libs/admin-resources/jquery.vectormap/maps/jquery-jvectormap-world-mill-en.js' %}"></script>
+
+    <!-- Dashboard 2 init -->
+    <script src="{% static 'assets/js/pages/dashboard-2.init.js' %}"></script>
+
+    <!-- App js -->
+    <script src="{% static 'assets/js/app.min.js' %}"></script>
+  </body>
+</html>

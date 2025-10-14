@@ -1,0 +1,156 @@
+
+    {%load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login</title>
+  <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      height: 100vh;
+      /*background-image: url("{% static 'images/background.jpg' %}"); 
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-position: center;*/
+      background-color: rgb(233, 237, 241);
+    }
+    
+   
+    
+    .input-display {
+      font-size: 22px;
+      letter-spacing: 2px;
+      background: rgb(28, 41, 53);
+      border: 5px solid #ccc;
+      color: white;
+      padding: 10px;
+      width: 400px;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .btn {
+      background-color: rgb(28, 41, 53);
+      border: none;
+      color: #b3b3b8;
+      padding: 15px 32px;
+      text-align: center;
+      font-family: monospace ;
+      font-weight: bold;
+      text-decoration: none;
+      display: inline-block;
+      font-size: 18px;
+      margin-left: 150px;
+      cursor: pointer;
+    }
+    .btn:hover {
+      background-color: #e6e5a3;
+      color: rgb(20, 14, 53);
+      box-shadow: #b3b3b8 0px 0px 10px 0px;
+    }
+    .messages {
+      color: red;}
+    
+  </style>
+  
+</head>
+<body>
+ <div class="container">
+  <div class="form-box">
+    <div class="right-box">
+        <div class="Logo">
+           <img src="{% static 'img/logofinal.PNG' %}" alt="fathlogo" class="logo-image"> 
+        </div>
+        <div >
+           <strong><h2 id="form-title" style="text-align: center;color:#181820; font-family: monospace;" ></h2></strong>
+
+        </div>
+        <div id="current-time" style="text-align: center; margin-bottom: 15px; font-weight: bold; font-size: 30px;color: #181820;text-shadow: 4px 4px 4px rgba(0, 0, 0, 0.5);"></div>
+        {% if messages %}
+        <ul class="messages">
+        {% for message in messages %}
+        <li>{{ message }}</li>
+        {% endfor %}
+        </ul>
+        {% endif %}
+       <form method="POST">
+        
+          {% csrf_token %}
+          <input type="text" name="user_id"  id="user_input" class="input-display" placeholder="Enter Your Username or Email" readonly onfocus="this.removeAttribute('readonly');" required><br>
+          <input type="password" name="Password" id="user_input"class="input-display" placeholder="Enter Your Password" readonly onfocus="this.removeAttribute('readonly');"required><br>
+    
+          <button class="btn" type="submit">LOGIN</button>
+       </form>
+    </div>  <h4><a href="" style="color: #181820;text-decoration: none;margin-left: 40px;">Forgot Password?</a></h4>
+            <h4 style="margin-left: 40px;padding-bottom: 30px;color: #bcb46e;">Don't have an account??
+             REGISTER <a href="" style="color: #181820;text-decoration: none;">Here</a></h4></div>
+   <!-- <div class="container"> -->
+    <div class="left-box">
+      <div class="slideshow">
+          <img class="slide" src="{% static 'img/IMG_8243.JPG' %}" data-name="Buildings" alt="Buildings" style="width:100%">
+          <img class="slide" src="{% static 'img/IMG_8244.JPG' %}" data-name="Apartments" alt="apartments" style="width:100%">
+          <img class="slide" src="{% static 'img/IMG_8245.JPG' %}" data-name="Apartments" alt="apartments" style="width:100%">
+
+          <img class="slide" src="{% static 'img/IMG_8246.JPG' %}" data-name="Apartments" alt="cowpeas" style="width:100%">
+          <img class="slide" src="{% static 'img/IMG_8247.JPG' %}" data-name="Malls" alt="cowpeas" style="width:100%">
+          <img class="slide" src="{% static 'img/IMG_8248.JPG' %}" data-name="Buildings" alt="cowpeas" style="width:100%">
+
+          <img class="slide" src="{% static 'img/IMG_8249.JPG' %}" data-name="Buildings" alt="maize" style="width:100%">
+          <img class="slide" src="{% static 'img/IMG_8250.JPG' %}" data-name="Malls" alt="maize" style="width:100%">
+          <img class="slide" src="{% static 'img/IMG_8251.JPG' %}" data-name="Land" alt="maize" style="width:100%">
+
+          <img class="slide" src="{% static 'img/IMG_8252.JPG' %}"data-name="Land" alt="gnuts" style="width:100%">
+          <!-- <img class="slide" src="{% static 'images/gnuts2.jpeg' %}" data-name="gnuts" alt="gnuts" style="width:100%">
+          <img class="slide" src="{% static 'images/gnuts3.jpeg' %}" data-name="gnuts" alt="gnuts" style="width:100%">
+
+          <img class="slide" src="{% static 'images/soybean1.jpeg' %}" data-name="soybeans" alt="soybeans" style="width:100%">
+          <img class="slide" src="{% static 'images/soybean2.jpeg' %}" data-name="soybeans" alt="soybeans" style="width:100%">
+          <img class="slide" src="{% static 'images/soybean3.jpeg' %}" data-name="soybeans" alt="soybeans" style="width:100%"> -->
+          <div id="produce-name" class="produce-name">Buildings</div>
+      </div>
+    </div>
+
+  <!-- </div> -->
+ </div>
+<div class="footer">
+           
+      <footer ><p>&copy; 2025 Fath Property Management. All rights reserved.</p></footer> 
+  </div>
+
+ <script src="{% static 'js/registration.js' %}"></script>
+
+    <!-- <div>
+        <div class="Logo">
+           <img src="{% static 'images/logofinal.PNG' %}" alt="fathlogo" class="logo-image"> 
+        </div>
+        <br>
+        <br>
+        <br>
+        
+   
+    <div>
+        <div>
+            <form action=""method="POST" autocomplete="off">
+                {% csrf_token %}
+                <input type="text" name="yoo234" id="user"placeholder="Enter Your Username or Email"autocomplete="off">
+                <br><br><br>
+                <input type="password" placeholder="Enter your Password" autocomplete="off">
+                <br><br><br>
+                <input type="button" value="LOGIN">
+                <br><br><br>
+
+                 -->
+
+            <!-- </form>
+            <h4>Forgot Password?</h4>
+            <h4 style="left: 40px;">Don't have an account??</h4>
+            <h4>REGISTER <a href="" style="color: darkgoldenrod;">Here</a></h4>
+        </div>
+    </div> -->
+    
+</body>
+</html>
