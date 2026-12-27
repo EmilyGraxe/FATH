@@ -4,7 +4,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Login</title>
+  <title>Sign in | FATH</title>
   <link rel="stylesheet" href="{% static 'css/styles.css' %}">
   <style>
     body {
@@ -70,24 +70,18 @@
 
         </div>
         <div id="current-time" style="text-align: center; margin-bottom: 15px; font-weight: bold; font-size: 30px;color: #181820;text-shadow: 4px 4px 4px rgba(0, 0, 0, 0.5);"></div>
-        {% if messages %}
-        <ul class="messages">
-        {% for message in messages %}
-        <li>{{ message }}</li>
-        {% endfor %}
-        </ul>
-        {% endif %}
        <form method="POST">
-        
           {% csrf_token %}
-          <input type="text" name="user_id"  id="user_input" class="input-display" placeholder="Enter Your Username or Email" readonly onfocus="this.removeAttribute('readonly');" required><br>
-          <input type="password" name="Password" id="user_input"class="input-display" placeholder="Enter Your Password" readonly onfocus="this.removeAttribute('readonly');"required><br>
-    
+          {% if form.non_field_errors %}<div class="messages">{{ form.non_field_errors }}</div>{% endif %}
+          <label for="{{ form.username.id_for_label }}">Username</label>
+          {{ form.username }}
+          {% if form.username.errors %}<div class="messages">{{ form.username.errors }}</div>{% endif %}
+          <label for="{{ form.password.id_for_label }}">Password</label>
+          {{ form.password }}
+          {% if form.password.errors %}<div class="messages">{{ form.password.errors }}</div>{% endif %}
           <button class="btn" type="submit">LOGIN</button>
        </form>
-    </div>  <h4><a href="" style="color: #181820;text-decoration: none;margin-left: 40px;">Forgot Password?</a></h4>
-            <h4 style="margin-left: 40px;padding-bottom: 30px;color: #bcb46e;">Don't have an account??
-             REGISTER <a href="" style="color: #181820;text-decoration: none;">Here</a></h4></div>
+    </div>  <h4 style="margin-left: 40px;padding-bottom: 30px;color: #bcb46e;">Sign in to continue.</h4></div>
    <!-- <div class="container"> -->
     <div class="left-box">
       <div class="slideshow">
@@ -118,7 +112,7 @@
  </div>
 <div class="footer">
            
-      <footer ><p>&copy; 2025 Fath Property Management. All rights reserved.</p></footer> 
+      <footer ><p>&copy; FATH. All rights reserved.</p></footer>
   </div>
 
  <script src="{% static 'js/registration.js' %}"></script>

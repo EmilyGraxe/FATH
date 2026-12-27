@@ -1,0 +1,33 @@
+{% extends "marketplace/base.html" %}
+{% load humanize %}
+{% block title %}{{ hotel.name }} | FATH stays{% endblock %}
+{% block content %}
+<section class="detail-layout">
+  <div class="detail-copy">
+    <span class="eyebrow">A place to stay in {{ hotel.district }}</span>
+    <h1>{{ hotel.name }}</h1>
+    <p class="muted">{{ hotel.locality }}{% if hotel.locality %}, {% endif %}{{ hotel.district }}, {{ hotel.region }}{% if hotel.address %} · {{ hotel.address }}{% endif %}</p>
+    <h2>About this stay</h2>
+    <p class="description">{{ hotel.description|linebreaksbr }}</p>
+    {% if hotel.amenities %}<h2>Features</h2><p class="description">{{ hotel.amenities|linebreaksbr }}</p>{% endif %}
+    <h2>Available room types</h2>
+    {% if rooms %}
+      <div class="room-list">
+        {% for room in rooms %}
+          <article class="room-card">
+            <div><h3>{{ room.name }}</h3><p>Up to {{ room.max_guests }} guest{{ room.max_guests|pluralize }}</p>{% if room.amenities %}<p>{{ room.amenities }}</p>{% endif %}</div>
+            <div class="room-action"><strong>UGX {{ room.nightly_price_ugx|intcomma }} <small>/ night</small></strong><a class="button button-primary" href="{% url 'booking-request' room.pk %}">Request this stay</a></div>
+          </article>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="empty-state"><p>No rooms are currently listed for this stay.</p></div>
+    {% endif %}
+  </div>
+  <aside class="detail-aside">
+    <h2>Booking requests</h2>
+    <p>Your request will be sent to the property for confirmation. No payment is collected through FATH at this stage.</p>
+    <a class="button button-secondary button-full" href="{% url 'stay-search' %}">Explore other stays</a>
+  </aside>
+</section>
+{% endblock %}

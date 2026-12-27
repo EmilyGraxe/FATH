@@ -1,4 +1,6 @@
 from django.db import models
+from django.core.validators import MinValueValidator
+from django.utils import timezone
 
 class Building(models.Model):
     USE_TYPE_CHOICES = [
@@ -129,3 +131,188 @@ class TenantFiles(models.Model):
 
     def __str__(self):
         return f"{self.file_type} : {self.profile_pic.name}"
+
+
+class PublicListing(models.Model):
+    PURPOSE_CHOICES = [
+        ("rent", "For rent"),
+        ("sale", "For sale"),
+    ]
+    TYPE_CHOICES = [
+        ("house", "House"),
+        ("apartment", "Apartment"),
+        ("land", "Land"),
+        ("commercial", "Commercial"),
+        ("other", "Other"),
+    ]
+    STATUS_CHOICES = [
+        ("draft", "Draft"),
+        ("published", "Published"),
+        ("archived", "Archived"),
+    ]
+    PRICE_PERIOD_CHOICES = [
+        ("month", "Per month"),
+        ("total", "Total price"),
+    ]
+
+    title = models.CharField(max_length=160)
+    description = models.TextField(blank=True)
+    purpose = models.CharField(max_length=8, choices=PURPOSE_CHOICES)
+    property_type = models.CharField(max_length=20, choices=TYPE_CHOICES)
+    region = models.CharField(max_length=100)
+    district = models.CharField(max_length=100)
+    locality = models.CharField(max_length=120, blank=True)
+    price_ugx = models.DecimalField(
+        max_digits=14, decimal_places=0, validators=[MinValueValidator(0)]
+    )
+    price_period = models.CharField(
+        max_length=8, choices=PRICE_PERIOD_CHOICES, default="total"
+    )
+    bedrooms = models.PositiveSmallIntegerField(blank=True, null=True)
+    bathrooms = models.PositiveSmallIntegerField(blank=True, null=True)
+    land_size_acres = models.DecimalField(
+        max_digits=10, decimal_places=2, blank=True, null=True,
+        validators=[MinValueValidator(0)],
+    )
+    amenities = models.TextField(blank=True)
+    building = models.ForeignKey(
+        Building, on_delete=models.SET_NULL, blank=True, null=True,
+        related_name="public_listings",
+    )
+    unit = models.ForeignKey(
+        Unit, on_delete=models.SET_NULL, blank=True, null=True,
+        related_name="public_listings",
+    )
+    is_available = models.BooleanField(default=True)
+    status = models.CharField(max_length=10, choices=STATUS_CHOICES, default="draft")
+    published_at = models.DateTimeField(blank=True, null=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ("-published_at", "-created_at")
+
+    def save(self, *args, **kwargs):
+        if self.status == "published" and self.published_at is None:
+            self.published_at = timezone.now()
+        super().save(*args, **kwargs)
+
+    def clean(self):
+        from django.core.exceptions import ValidationError
+
+        if self.purpose == "rent" and self.price_period != "month":
+            raise ValidationError(
+                {"price_period": "Rental prices must be entered per month."}
+            )
+        if self.purpose == "sale" and self.price_period != "total":
+            raise ValidationError(
+                {"price_period": "Sale prices must be entered as a total price."}
+            )
+
+    def __str__(self):
+        return self.title
+
+
+class Hotel(models.Model):
+    STATUS_CHOICES = [
+        ("draft", "Draft"),
+        ("published", "Published"),
+        ("archived", "Archived"),
+    ]
+
+    name = models.CharField(max_length=160)
+    description = models.TextField(blank=True)
+    region = models.CharField(max_length=100)
+    district = models.CharField(max_length=100)
+    locality = models.CharField(max_length=120, blank=True)
+    address = models.CharField(max_length=200, blank=True)
+    amenities = models.TextField(blank=True)
+    status = models.CharField(max_length=10, choices=STATUS_CHOICES, default="draft")
+    published_at = models.DateTimeField(blank=True, null=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ("name",)
+
+    def save(self, *args, **kwargs):
+        if self.status == "published" and self.published_at is None:
+            self.published_at = timezone.now()
+        super().save(*args, **kwargs)
+
+    def __str__(self):
+        return self.name
+
+
+class HotelRoom(models.Model):
+    hotel = models.ForeignKey(Hotel, on_delete=models.CASCADE, related_name="rooms")
+    name = models.CharField(max_length=120)
+    max_guests = models.PositiveSmallIntegerField(default=2)
+    nightly_price_ugx = models.DecimalField(
+        max_digits=14, decimal_places=0, validators=[MinValueValidator(0)]
+    )
+    amenities = models.TextField(blank=True)
+    is_active = models.BooleanField(default=True)
+
+    class Meta:
+        ordering = ("nightly_price_ugx", "name")
+
+    def __str__(self):
+        return f"{self.hotel.name} - {self.name}"
+
+
+class HotelBooking(models.Model):
+    STATUS_CHOICES = [
+        ("requested", "Awaiting confirmation"),
+        ("confirmed", "Confirmed"),
+        ("declined", "Declined"),
+        ("cancelled", "Cancelled"),
+    ]
+    BLOCKING_STATUSES = ("requested", "confirmed")
+
+    room = models.ForeignKey(
+        HotelRoom, on_delete=models.PROTECT, related_name="bookings"
+    )
+    guest_name = models.CharField(max_length=120)
+    phone_number = models.CharField(max_length=30)
+    email = models.EmailField(blank=True)
+    check_in = models.DateField()
+    check_out = models.DateField()
+    guest_count = models.PositiveSmallIntegerField()
+    status = models.CharField(
+        max_length=12, choices=STATUS_CHOICES, default="requested"
+    )
+    requested_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ("-requested_at",)
+
+    def clean(self):
+        from django.core.exceptions import ValidationError
+
+        errors = {}
+        if self.check_in and self.check_out and self.check_out <= self.check_in:
+            errors["check_out"] = "Check-out must be after check-in."
+        if self.check_in and self.check_in < timezone.localdate():
+            errors["check_in"] = "Check-in must be today or later."
+        if self.room_id and self.guest_count:
+            if self.guest_count > self.room.max_guests:
+                errors["guest_count"] = "This room cannot accommodate that many guests."
+        if self.room_id and self.check_in and self.check_out:
+            conflicts = HotelBooking.objects.filter(
+                room_id=self.room_id,
+                status__in=self.BLOCKING_STATUSES,
+                check_in__lt=self.check_out,
+                check_out__gt=self.check_in,
+            )
+            if self.pk:
+                conflicts = conflicts.exclude(pk=self.pk)
+            if conflicts.exists():
+                errors["check_in"] = (
+                    "This room already has a request or booking for those dates."
+                )
+        if errors:
+            raise ValidationError(errors)
+
+    def __str__(self):
+        return f"{self.guest_name} - {self.room} ({self.check_in})"

@@ -1,0 +1,14 @@
+{% load humanize %}
+<article class="listing-card">
+  <div class="listing-card-top">
+    <span class="eyebrow">{{ listing.get_purpose_display }} · {{ listing.get_property_type_display }}</span>
+    <span class="price">UGX {{ listing.price_ugx|intcomma }}{% if listing.price_period == "month" %}<small>/ month</small>{% endif %}</span>
+  </div>
+  <h3><a href="{% url 'property-detail' listing.pk %}">{{ listing.title }}</a></h3>
+  <p class="muted">{{ listing.locality }}{% if listing.locality %}, {% endif %}{{ listing.district }}, {{ listing.region }}</p>
+  {% if listing.property_type != "land" %}
+    <p class="listing-facts">{% if listing.bedrooms %}{{ listing.bedrooms }} bed{% endif %}{% if listing.bathrooms %} · {{ listing.bathrooms }} bath{% endif %}</p>
+  {% elif listing.land_size_acres %}
+    <p class="listing-facts">{{ listing.land_size_acres|floatformat:"-2" }} acres</p>
+  {% endif %}
+</article>

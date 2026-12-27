@@ -12,7 +12,7 @@ window.onload = function() {
   setInterval(updateTime, 1000); // Update every second
   updateTime(); // Initial call to display time immediately
 
-  const text="Welcome to Fath Property Management System";
+  const text="Welcome to FATH";
   const typingElement = document.getElementById("form-title");
   let typingindex = 0;
   function type() {
