@@ -1,0 +1,28 @@
+{% extends "marketplace/base.html" %}
+{% load humanize %}
+{% block title %}{{ listing.title }} | FATH{% endblock %}
+{% block content %}
+<section class="detail-layout">
+  <div class="detail-copy">
+    <span class="eyebrow">{{ listing.get_purpose_display }} · {{ listing.get_property_type_display }}</span>
+    <h1>{{ listing.title }}</h1>
+    <p class="muted">{{ listing.locality }}{% if listing.locality %}, {% endif %}{{ listing.district }}, {{ listing.region }}</p>
+    <div class="detail-price">UGX {{ listing.price_ugx|intcomma }}{% if listing.price_period == "month" %}<small> / month</small>{% endif %}</div>
+    {% if listing.property_type != "land" %}
+      <p class="listing-facts">{% if listing.bedrooms %}{{ listing.bedrooms }} bedrooms{% endif %}{% if listing.bathrooms %} · {{ listing.bathrooms }} bathrooms{% endif %}</p>
+    {% elif listing.land_size_acres %}
+      <p class="listing-facts">{{ listing.land_size_acres|floatformat:"-2" }} acres</p>
+    {% endif %}
+    <h2>About this place</h2>
+    <p class="description">{{ listing.description|linebreaksbr }}</p>
+    {% if listing.amenities %}<h2>Features</h2><p class="description">{{ listing.amenities|linebreaksbr }}</p>{% endif %}
+    <p class="availability-note">Availability and property details should be confirmed with the listing contact before making a decision.</p>
+    <a class="button button-primary" href="{% url 'property-search' %}">Back to places</a>
+  </div>
+  <aside class="detail-aside">
+    <h2>Looking for something else?</h2>
+    <p>Explore more FATH homes and land by location, budget and property type.</p>
+    <a class="button button-secondary button-full" href="{% url 'property-search' %}">Browse properties</a>
+  </aside>
+</section>
+{% endblock %}

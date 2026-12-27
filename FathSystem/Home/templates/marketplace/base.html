@@ -1,0 +1,44 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Find homes, land and places to stay across Uganda with FATH.">
+  <title>{% block title %}Find a place in Uganda | FATH{% endblock %}</title>
+  <link rel="shortcut icon" href="{% static 'img/logofinal.PNG' %}">
+  <link rel="stylesheet" href="{% static 'css/marketplace.css' %}">
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="{% url 'homepage' %}" aria-label="FATH home">
+      <img src="{% static 'img/logofinal.PNG' %}" alt="FATH">
+      <span>Find your place</span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="{% url 'property-search' %}?purpose=rent">Rent</a>
+      <a href="{% url 'property-search' %}?purpose=sale">Buy</a>
+      <a href="{% url 'property-search' %}?property_type=land">Land</a>
+      <a href="{% url 'stay-search' %}">Stays</a>
+    </nav>
+  </header>
+
+  <main>
+    {% if messages %}
+      <div class="message-list" role="status">
+        {% for message in messages %}<p>{{ message }}</p>{% endfor %}
+      </div>
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand" href="{% url 'homepage' %}">
+      <img src="{% static 'img/logofinal.PNG' %}" alt="">
+      <span>FATH · Uganda</span>
+    </a>
+    <p>Find a home, land or a place to stay.</p>
+  </footer>
+</body>
+</html>

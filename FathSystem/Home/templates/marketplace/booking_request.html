@@ -1,0 +1,32 @@
+{% extends "marketplace/base.html" %}
+{% load humanize %}
+{% block title %}Request a stay at {{ room.hotel.name }} | FATH{% endblock %}
+{% block content %}
+<section class="booking-layout">
+  <div class="booking-form-panel">
+    <span class="eyebrow">Your stay</span>
+    <h1>Request a booking</h1>
+    <p>Send a request for {{ room.name }} at {{ room.hotel.name }}. The property will confirm availability before your booking is final.</p>
+    <form method="post" novalidate>
+      {% csrf_token %}
+      {% for field in form %}
+        <div class="form-field">
+          {{ field.label_tag }}
+          {{ field }}
+          {% for error in field.errors %}<p class="form-error">{{ error }}</p>{% endfor %}
+        </div>
+      {% endfor %}
+      {% for error in form.non_field_errors %}<p class="form-error">{{ error }}</p>{% endfor %}
+      <button class="button button-primary" type="submit">Send booking request</button>
+    </form>
+    <p class="availability-note">This is a request, not a confirmed reservation. FATH does not take payment for this request.</p>
+  </div>
+  <aside class="detail-aside">
+    <h2>{{ room.hotel.name }}</h2>
+    <p>{{ room.hotel.locality }}{% if room.hotel.locality %}, {% endif %}{{ room.hotel.district }}, {{ room.hotel.region }}</p>
+    <h3>{{ room.name }}</h3>
+    <p>Up to {{ room.max_guests }} guests</p>
+    <div class="detail-price">UGX {{ room.nightly_price_ugx|intcomma }}<small> / night</small></div>
+  </aside>
+</section>
+{% endblock %}

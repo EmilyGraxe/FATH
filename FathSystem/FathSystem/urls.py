@@ -16,8 +16,23 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path, include
+from django.contrib.auth import views as auth_views
+from Home.staff_forms import StaffAuthenticationForm
+
+admin.site.login_template = "registration/login.html"
+admin.site.login_form = StaffAuthenticationForm
 
 urlpatterns = [
-    path('admin/', admin.site.urls),
-    path('', include('Home.urls')),
+    path("", include("propertyM.public_urls")),
+    path(
+        "staff/sign-in/",
+        auth_views.LoginView.as_view(
+            template_name="registration/login.html",
+            authentication_form=StaffAuthenticationForm,
+        ),
+        name="staff-login",
+    ),
+    path("staff/sign-out/", auth_views.LogoutView.as_view(), name="staff-logout"),
+    path("staff/console/", admin.site.urls),
+    path("staff/", include("Home.urls")),
 ]
